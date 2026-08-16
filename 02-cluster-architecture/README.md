@@ -1,7 +1,9 @@
 # Cluster Architecture, Installation & Configuration (25%)
 
 One file per topic in this folder; the checklist below links to a
-topic's notes once they exist.
+topic's notes once they exist. Start with
+[components.md](components.md): every control plane component as a
+one-line memory hook, plus the create-a-deployment flow end to end.
 
 ## Checklist
 

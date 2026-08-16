@@ -29,6 +29,9 @@ open book (official docs only; see
 - Written after doing, not while watching: commands come with the
   context that trips people in practice (TLS flags for etcdctl, where
   static pod manifests live), logged in real debugging write-ups.
+- Memory hooks over prose: each control plane component gets a
+  one-line metaphor (apiserver = the front door, etcd = the memory)
+  so the architecture sticks without rereading.
 
 ## Layout
 

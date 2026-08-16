@@ -68,6 +68,23 @@ k describe node <node-name> | grep -i taints
 
 Or keep the taint and give one pod a toleration for it.
 
+## Can a key repeat?
+
+Depends on whether the field is a map or a list:
+
+- Labels, annotations, nodeSelector, Service selector: MAPS. A key
+  exists once per object; setting it again replaces the value
+  (kubectl demands `--overwrite`).
+- Taints: a LIST, but unique on the key+effect pair. The same key can
+  exist with different values under DIFFERENT effects (up to three
+  entries, one per effect); the same key+effect twice is rejected,
+  `--overwrite` replaces the value instead.
+- Tolerations and matchExpressions: plain lists, duplicates on the
+  same key are fine (matchExpressions entries AND together).
+
+Memory hook: maps overwrite, lists accumulate; taints are a list
+wearing a map's uniqueness on key+effect.
+
 ## Diagnosing with describe
 
 A Pending pod blocked by taints says so:

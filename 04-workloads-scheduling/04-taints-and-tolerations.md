@@ -81,7 +81,11 @@ un-evict anything already gone, though.
 
 Gotchas:
 
-- All four values are STRINGS; quote them.
+- All four values are STRINGS; double-quote them. Unquoted YAML
+  turns `value: true` into a boolean and `value: 1` into a number,
+  and the apply fails with
+  `cannot unmarshal bool/number into ... of type string`. Quoting
+  everything is cheaper than remembering which values are at risk.
 - `operator: "Exists"` needs no `value` (tolerates any value of the
   key). An Exists toleration with NO key tolerates everything.
 - The toleration must match the taint's key, value, AND effect;

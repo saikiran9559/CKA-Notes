@@ -42,6 +42,18 @@ k api-resources | grep -i replicaset   # APIVERSION column: apps/v1
 k explain rs | head -3                 # VERSION: apps/v1
 ```
 
+## The kind casing trap
+
+`kind` is case-sensitive: `Replicaset` and `replicaSet` fail with the
+SAME error as the wrong apiVersion
+(`no matches for kind "Replicaset" in version "apps/v1"`), which
+sends people hunting the apiVersion when the typo is in kind. Correct
+casing is UpperCamel with every word capitalized: `ReplicaSet`,
+`DaemonSet`, `StatefulSet`, `ConfigMap`, `NetworkPolicy`,
+`PersistentVolumeClaim`. When unsure, `k api-resources` prints the
+KIND column with exact casing, and generating with `$do` never gets
+it wrong, another reason to not hand-type headers.
+
 Rough hook: workload controllers ride in `apps/` (Deployment,
 ReplicaSet, DaemonSet, StatefulSet); primitive objects ride bare `v1`
 (Pod, Service, ConfigMap, Secret, PV, PVC). Jobs and CronJobs are in

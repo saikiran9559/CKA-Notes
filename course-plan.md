@@ -87,7 +87,9 @@ any 2025 lesson; its value is the kubeadm-clusters/ setup guides.
 - (W) Manual Scheduling: nodeName, scheduling a pod when the
   scheduler is down; classic troubleshooting-crossover question
 - (L) Lab - Manual Scheduling (+ Lab Solution)
-- (X) Labels and Selectors: daily work
+- (S) Labels and Selectors: familiar, but worth one pass for the
+  exam-level details (matchLabels vs matchExpressions, --selector
+  query syntax)
 - (L) Lab - Labels and Selectors (+ Lab Solution): selector query
   syntax speed
 - (S) Taints and Tolerations: familiar concept; verify exact

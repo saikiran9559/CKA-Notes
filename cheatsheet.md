@@ -50,11 +50,11 @@ Two warnings before importing someone else's pack:
 ## Imperative skeletons
 
 ```sh
-k run web --image=nginx $do > pod.yaml
-k create deploy web --image=nginx --replicas=3 $do > deploy.yaml
-k expose deploy web --port=80 --target-port=8080 $do > svc.yaml
-k create cm app-config --from-literal=k=v $do
-k create secret generic app-secret --from-literal=k=v $do
+k run <pod-name> --image=<image> $do > pod.yaml
+k create deploy <name> --image=<image> --replicas=<n> $do > deploy.yaml
+k expose deploy <name> --port=<port> --target-port=<container-port> $do > svc.yaml
+k create cm <name> --from-literal=<key>=<value> $do
+k create secret generic <name> --from-literal=<key>=<value> $do
 ```
 
 ## Discovery instead of docs

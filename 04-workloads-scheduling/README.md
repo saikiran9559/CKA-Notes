@@ -17,3 +17,5 @@ topic's notes once they exist.
   [01-manual-scheduling.md](01-manual-scheduling.md)
 - [ ] Labels, selectors, and the two selector syntaxes:
   [03-labels-and-selectors.md](03-labels-and-selectors.md)
+- [ ] Taints and tolerations:
+  [04-taints-and-tolerations.md](04-taints-and-tolerations.md)

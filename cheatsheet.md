@@ -27,4 +27,46 @@ k explain deploy.spec.strategy
 k api-resources | grep -i <thing>
 ```
 
+## Investigating a resource
+
+`k describe` first: unlike `k get -o yaml` it shows the **Events**
+section at the bottom, which is where the answer usually is
+(FailedScheduling, ImagePullBackOff, probe failures, mount errors):
+
+```sh
+k describe po <pod>              # events, container states, conditions
+k get po <pod> -o yaml           # full spec when you need exact fields
+k get po -o wide                 # node, IP, readiness at a glance
+k get events --sort-by=.metadata.creationTimestamp   # cluster-wide trail
+k logs <pod> [-c container] [--previous]             # app-level story
+```
+
+`describe` for "why is it broken", `get -o yaml` for "what exactly is
+configured", logs for "what did the app do".
+
+## Shortnames: type less
+
+Always use shortnames; over 15-20 tasks they buy real minutes.
+`k api-resources` shows the SHORTNAMES column for anything missing
+here:
+
+| Short | Resource |
+|---|---|
+| po | pods |
+| rs | replicasets |
+| deploy | deployments |
+| svc | services |
+| ns | namespaces |
+| no | nodes |
+| cm | configmaps |
+| sa | serviceaccounts |
+| pv / pvc | persistentvolumes / claims |
+| sc | storageclasses |
+| ds | daemonsets |
+| sts | statefulsets |
+| ing | ingresses |
+| netpol | networkpolicies |
+| hpa | horizontalpodautoscalers |
+| crd | customresourcedefinitions |
+
 (fill in while drilling)

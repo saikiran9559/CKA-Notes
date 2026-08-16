@@ -53,6 +53,21 @@ selector:
     values: [<value1>, <value2>]
 ```
 
+## Operator sets: three places, three lists
+
+The keyword "operator" appears in three places with different allowed
+sets, and mixing them up is rejected at apply:
+
+| Where | Allowed operators |
+|---|---|
+| Label selectors (`matchExpressions`) | `In`, `NotIn`, `Exists`, `DoesNotExist` |
+| Node affinity (`nodeSelectorTerms`) | `In`, `NotIn`, `Exists`, `DoesNotExist`, `Gt`, `Lt` |
+| Tolerations | `Equal`, `Exists` (see [04-taints-and-tolerations.md](04-taints-and-tolerations.md)) |
+
+`Equal` does not exist in matchExpressions; its equivalent is `In`
+with a single value. `Gt`/`Lt` exist only in node affinity (numeric
+string comparison, e.g. a node label like cpu-count).
+
 ## Which object takes which form
 
 | Object | Selector shape |

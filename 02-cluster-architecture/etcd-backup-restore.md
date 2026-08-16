@@ -32,10 +32,45 @@ etcdutl snapshot restore /backup/etcd.db \
   --data-dir /var/lib/etcd-restored
 ```
 
-Then point etcd at the new data dir: edit the `hostPath` for the
-`etcd-data` volume in `/etc/kubernetes/manifests/etcd.yaml`, and the
-static pod restarts itself. Verify with
-`kubectl get pods -n kube-system` and check workloads came back.
+Then point etcd at the new data dir by editing
+`/etc/kubernetes/manifests/etcd.yaml`. This is the part that costs
+people points, so here is the relevant slice of a real kubeadm
+manifest with the ONE line to change:
+
+```yaml
+spec:
+  containers:
+  - command:
+    - etcd
+    - --cert-file=/etc/kubernetes/pki/etcd/server.crt
+    - --data-dir=/var/lib/etcd          # leave this alone
+    # ...more flags...
+    volumeMounts:
+    - mountPath: /var/lib/etcd          # leave this alone
+      name: etcd-data
+    - mountPath: /etc/kubernetes/pki/etcd
+      name: etcd-certs
+  volumes:
+  - hostPath:
+      path: /etc/kubernetes/pki/etcd
+      type: DirectoryOrCreate
+    name: etcd-certs
+  - hostPath:
+      path: /var/lib/etcd-restored     # <-- CHANGE ONLY THIS LINE
+      type: DirectoryOrCreate
+    name: etcd-data
+```
+
+Change only the `hostPath.path` of the `etcd-data` volume to the
+restored directory. Do NOT touch `--data-dir` or the `volumeMounts`:
+those are paths INSIDE the container, and the hostPath mount maps the
+new host directory onto the same in-container path. Changing all
+three "to be consistent" is a classic way to break it.
+
+Saving the file is enough: the kubelet watches the manifests folder
+and restarts the static pod itself. Verify with
+`kubectl get pods -n kube-system` (etcd pod Running, then apiserver
+recovers) and check workloads came back.
 
 If etcdctl is not installed on the host, run it inside the etcd pod:
 

@@ -53,8 +53,9 @@ are notes for it, linked from the checklist.
 `cheatsheet.md` collects the imperative commands and aliases to drill
 until they are muscle memory. `exam-docs-navigation.md` covers which
 documentation sites are allowed during the exam and how to find things
-in them fast. `course-plan.md` is a watch/skip triage of the KodeKloud
-course modules.
+in them fast. `vim-for-the-exam.md` is the ~20 vim motions that make
+YAML editing fast, including paste mode. `course-plan.md` is a
+watch/skip triage of the KodeKloud course modules.
 
 ## Conventions
 

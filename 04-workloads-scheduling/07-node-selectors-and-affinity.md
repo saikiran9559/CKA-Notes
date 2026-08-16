@@ -72,7 +72,7 @@ Preferred differs below the type: it takes a weighted list with
 ```
 
 Operators are the selector set plus `Gt`/`Lt`; see the comparison
-table in [03-labels-and-selectors.md](03-labels-and-selectors.md).
+table in [01-labels-and-selectors.md](01-labels-and-selectors.md).
 `Exists` and `DoesNotExist` take no `values` list.
 
 ## OR vs AND (the semantics question)
@@ -91,6 +91,6 @@ Affinity/nodeSelector pull a pod toward nodes but do nothing to keep
 OTHER pods away. Dedicating a node exclusively takes both: taint the
 node (repel everyone) AND give the workload a toleration plus
 affinity (allow and attract it). See
-[04-taints-and-tolerations.md](04-taints-and-tolerations.md). And
-[01-manual-scheduling.md](01-manual-scheduling.md)'s `nodeName`
+[06-taints-and-tolerations.md](06-taints-and-tolerations.md). And
+[05-manual-scheduling.md](05-manual-scheduling.md)'s `nodeName`
 bypasses all of this, scheduler included.

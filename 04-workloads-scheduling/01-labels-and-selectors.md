@@ -62,7 +62,7 @@ sets, and mixing them up is rejected at apply:
 |---|---|
 | Label selectors (`matchExpressions`) | `In`, `NotIn`, `Exists`, `DoesNotExist` |
 | Node affinity (`nodeSelectorTerms`) | `In`, `NotIn`, `Exists`, `DoesNotExist`, `Gt`, `Lt` |
-| Tolerations | `Equal`, `Exists` (see [04-taints-and-tolerations.md](04-taints-and-tolerations.md)) |
+| Tolerations | `Equal`, `Exists` (see [06-taints-and-tolerations.md](06-taints-and-tolerations.md)) |
 
 `Equal` does not exist in matchExpressions; its equivalent is `In`
 with a single value. `Gt`/`Lt` exist only in node affinity (numeric

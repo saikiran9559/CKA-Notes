@@ -82,7 +82,7 @@ un-evict anything already gone, though.
 Operators: tolerations allow ONLY `Equal` (the default when omitted)
 and `Exists`; `operator: In` here is invalid. Selectors and node
 affinity use different operator sets, see the comparison table in
-[03-labels-and-selectors.md](03-labels-and-selectors.md).
+[01-labels-and-selectors.md](01-labels-and-selectors.md).
 
 Gotchas:
 

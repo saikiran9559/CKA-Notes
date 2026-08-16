@@ -32,9 +32,9 @@ k label node <node-name> <key>=<value>              # target for affinity
 ```
 
 Then in the workload's pod template: a toleration for the taint
-(syntax in [04-taints-and-tolerations.md](04-taints-and-tolerations.md))
+(syntax in [06-taints-and-tolerations.md](06-taints-and-tolerations.md))
 AND a required node affinity or nodeSelector for the label (syntax in
-[05-node-selectors-and-affinity.md](05-node-selectors-and-affinity.md)).
+[07-node-selectors-and-affinity.md](07-node-selectors-and-affinity.md)).
 
 ## Decision by question phrasing
 
@@ -44,4 +44,4 @@ AND a required node affinity or nodeSelector for the label (syntax in
 | "prefer nodes with X" | preferred node affinity |
 | "no pods without X may run on this node" | taint the node |
 | "dedicate the node to this workload" | taint + toleration + affinity |
-| "place on node X without the scheduler" | nodeName ([01-manual-scheduling.md](01-manual-scheduling.md)) |
+| "place on node X without the scheduler" | nodeName ([05-manual-scheduling.md](05-manual-scheduling.md)) |

@@ -69,11 +69,17 @@ pairs directly.
 
 ## The golden rule and its failure modes
 
-`spec.selector` must match `spec.template.metadata.labels`:
+Two different matches, often confused:
 
-- ReplicaSet/Deployment with a mismatch: REJECTED at create
+- Controllers WITH a pod template (ReplicaSet, Deployment, DaemonSet,
+  Job, StatefulSet): `spec.selector` must match
+  `spec.template.metadata.labels` INSIDE the same manifest. A
+  mismatch is REJECTED at create
   (`selector does not match template labels`), loud and easy.
-- Service with a mismatch: created fine, silently broken.
+- Service: has no template. Its `spec.selector` must match the labels
+  on the RUNNING PODS (i.e. the workload's template labels, in a
+  different manifest). Nothing validates across objects, so a
+  mismatch is created fine and silently broken:
   `k describe svc <svc-name>` shows `Endpoints: <none>`; that line is
   the diagnosis.
 

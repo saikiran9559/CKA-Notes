@@ -72,6 +72,24 @@ k explain deploy.spec.strategy
 k api-resources | grep -i <thing>
 ```
 
+## Editing live objects
+
+`k edit <kind> <resource-name>` updates the LIVE object in the
+cluster. If a definition file exists, prefer editing the file and
+`k apply -f` it: edit leaves your file stale, and that drift bites
+later. Use `k edit` when there is no file or the question says
+"modify the running X".
+
+Two wrinkles:
+
+- Many pod fields are immutable. When `k edit po` rejects the change,
+  vim saved your edit to a temp file (path shown in the error, under
+  /tmp); recreate with
+  `k replace --force -f /tmp/kubectl-edit-<id>.yaml`.
+- Deployments edit freely: changing the pod template triggers a
+  rollout, no delete needed. `k set image deploy/<deploy-name>
+  <container-name>=<image>` does the common case in one line.
+
 ## Investigating a resource
 
 `k describe` first: unlike `k get -o yaml` it shows the **Events**

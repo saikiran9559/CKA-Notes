@@ -31,9 +31,34 @@ k get po <pod-name> -o yaml > pod.yaml
 k replace --force -f pod.yaml
 ```
 
-The textbook alternative is POSTing a Binding object to the pod's
-binding API; know it exists, but recreate-with-nodeName is faster and
-less error-prone under time pressure.
+The textbook alternative, and what the scheduler itself actually
+does, is POSTing a Binding object to the pod's binding subresource.
+No delete needed; the pod binds in place:
+
+```yaml
+apiVersion: v1
+kind: Binding
+metadata:
+  name: <pod-name>
+target:
+  apiVersion: v1
+  kind: Node
+  name: <node-name>
+```
+
+Sent as JSON to the API (easiest via `kubectl proxy` in a second
+terminal, which handles auth):
+
+```sh
+kubectl proxy &
+curl -X POST http://localhost:8001/api/v1/namespaces/<namespace>/pods/<pod-name>/binding \
+  -H "Content-Type: application/json" \
+  -d '{"apiVersion":"v1","kind":"Binding","metadata":{"name":"<pod-name>"},"target":{"apiVersion":"v1","kind":"Node","name":"<node-name>"}}'
+```
+
+Under time pressure, recreate-with-nodeName is still the faster and
+less error-prone route; reach for the Binding POST when the question
+forbids deleting the pod.
 
 3. Verify: `k get po -o wide` shows the pod Running on the target
    node.

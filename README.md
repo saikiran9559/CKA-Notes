@@ -9,6 +9,27 @@ Exam: 2 hours, 15-20 hands-on tasks, 66% to pass, Kubernetes v1.35,
 open book (official docs only; see
 [exam-docs-navigation.md](exam-docs-navigation.md)).
 
+## Why these notes
+
+- Current for the post February 2025 exam: Gateway API, Helm,
+  Kustomize, CRDs/operators are in; retired material (Weave, v2
+  etcdctl, `ETCDCTL_API=3`) is explicitly called out as obsolete so
+  you do not learn 2019 habits from old courses.
+- Built for exam speed, not theory: notes carry the Ctrl+F keyword
+  that jumps to the right command on the docs page (for example
+  "snapshot save" on the etcd page), the verified docs URL, and the
+  imperative kubectl one-liner.
+- Facts are verified, not copied: allowed exam resources checked
+  against the Linux Foundation policy, every docs path tested against
+  the live site.
+- Honest about sources: a watch/skip triage of the popular KodeKloud
+  course ([course-plan.md](course-plan.md)) tells experienced users
+  which videos to skip and which gaps the course does not cover at
+  all.
+- Written after doing, not while watching: commands come with the
+  context that trips people in practice (TLS flags for etcdctl, where
+  static pod manifests live), logged in real debugging write-ups.
+
 ## Layout
 
 One folder per exam domain, ordered by weight. Each folder's README

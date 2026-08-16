@@ -51,10 +51,18 @@ Two warnings before importing someone else's pack:
 
 ```sh
 k run <pod-name> --image=<image> $do > pod.yaml
-k create deploy <name> --image=<image> --replicas=<n> $do > deploy.yaml
-k expose deploy <name> --port=<port> --target-port=<container-port> $do > svc.yaml
-k create cm <name> --from-literal=<key>=<value> $do
-k create secret generic <name> --from-literal=<key>=<value> $do
+k create deploy <deploy-name> --image=<image> --replicas=<n> $do > deploy.yaml
+k expose deploy <deploy-name> --name=<svc-name> --port=<svc-port> --target-port=<container-port> $do > svc.yaml
+k create cm <cm-name> --from-literal=<key>=<value> $do
+k create secret generic <secret-name> --from-literal=<key>=<value> $do
+```
+
+In `expose`, the positional `<deploy-name>` is the EXISTING workload
+being exposed; the new Service's name comes from `--name` (defaults
+to the workload's name if omitted). The Service selector is copied
+from the workload's labels automatically.
+
+```sh
 ```
 
 ## Discovery instead of docs
@@ -71,11 +79,11 @@ section at the bottom, which is where the answer usually is
 (FailedScheduling, ImagePullBackOff, probe failures, mount errors):
 
 ```sh
-k describe po <pod>              # events, container states, conditions
-k get po <pod> -o yaml           # full spec when you need exact fields
+k describe po <pod-name>         # events, container states, conditions
+k get po <pod-name> -o yaml      # full spec when you need exact fields
 k get po -o wide                 # node, IP, readiness at a glance
 k get events --sort-by=.metadata.creationTimestamp   # cluster-wide trail
-k logs <pod> [-c container] [--previous]             # app-level story
+k logs <pod-name> [-c <container-name>] [--previous] # app-level story
 ```
 
 `describe` for "why is it broken", `get -o yaml` for "what exactly is

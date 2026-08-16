@@ -75,7 +75,7 @@ recovers) and check workloads came back.
 If etcdctl is not installed on the host, run it inside the etcd pod:
 
 ```sh
-kubectl exec etcd-<node> -n kube-system -- sh -c \
+kubectl exec etcd-<node-name> -n kube-system -- sh -c \
   "etcdctl get / --prefix --keys-only --limit=10 \
    --cacert=/etc/kubernetes/pki/etcd/ca.crt \
    --cert=/etc/kubernetes/pki/etcd/server.crt \

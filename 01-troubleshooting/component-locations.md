@@ -20,7 +20,7 @@ Consequences that answer exam questions:
   kubelet restarts it on save. `kubectl delete` on a static pod does
   nothing lasting (it comes back, because the file is still there).
 - Static pod names carry the node name suffix:
-  `kube-apiserver-<node>`.
+  `kube-apiserver-<node-name>`.
 - If the API server itself is down, kubectl is dead too; go to the
   node and use `crictl ps -a` and `crictl logs` plus
   `journalctl -u kubelet`.

@@ -9,6 +9,7 @@ topic's notes once they exist.
 - [ ] Services: ClusterIP, NodePort, LoadBalancer; endpoints
 - [ ] Gateway API: GatewayClass, Gateway, HTTPRoute
 - [ ] Ingress controllers and Ingress resources
-- [ ] CoreDNS: config, resolution, debugging
+- [ ] CoreDNS: config, resolution, debugging; service DNS names:
+  [service-dns.md](service-dns.md)
 - [ ] Network policies: default deny, allow rules, selectors
 - [ ] CNI plugins: where configs live, picking one at install time

@@ -10,6 +10,6 @@ topic's notes once they exist.
 - [ ] Gateway API: GatewayClass, Gateway, HTTPRoute
 - [ ] Ingress controllers and Ingress resources
 - [ ] CoreDNS: config, resolution, debugging; service DNS names:
-  [service-dns.md](service-dns.md)
+  [01-service-dns.md](01-service-dns.md)
 - [ ] Network policies: default deny, allow rules, selectors
 - [ ] CNI plugins: where configs live, picking one at install time

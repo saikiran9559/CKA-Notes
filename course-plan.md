@@ -32,7 +32,7 @@ any 2025 lesson; its value is the kubeadm-clusters/ setup guides.
 - (X) Core Concepts - Section Introduction: agenda only
 - (S) Cluster Architecture: all components on one diagram (ships
   analogy); good warm-up, pairs with
-  02-cluster-architecture/components.md
+  02-cluster-architecture/01-components.md
 - (X) Docker-vs-ContainerD: history of dockershim; not on the exam
 - (X) A Note on Docker Deprecation: same topic, article form; the
   useful residue is crictl, drill it on a node instead
@@ -40,12 +40,12 @@ any 2025 lesson; its value is the kubeadm-clusters/ setup guides.
 - (W) ETCD in Kubernetes: what etcd stores and how the apiserver uses
   it; foundation for the backup/restore exam task
 - (W) ETCD - Commands (Optional): etcdctl basics; v2/API-version parts
-  are obsolete, read 02-cluster-architecture/etcd-backup-restore.md
+  are obsolete, read 02-cluster-architecture/02-etcd-backup-restore.md
   alongside
 - (S) Kube API Server / Kube Controller Manager / Kube Scheduler /
   Kubelet / Kube Proxy: five short what-does-it-do videos; the
   exam-relevant part is where configs live, see
-  01-troubleshooting/component-locations.md
+  01-troubleshooting/01-component-locations.md
 - (X) Pods: what a pod is; daily work
 - (X) Pods With YAML: writing a pod manifest by hand; daily work
 - (X) Demo - Pods With YAML: same, as a demo
@@ -53,7 +53,7 @@ any 2025 lesson; its value is the kubeadm-clusters/ setup guides.
   only if the KodeKloud lab interface is new to you
 - (L) Lab - Pods (+ Lab Solution - Pods): first speed drill
 - (X) ReplicaSets: RS vs RC theory; instead read
-  04-workloads-scheduling/replicaset-imperative.md for the exam angle
+  04-workloads-scheduling/02-replicaset-imperative.md for the exam angle
 - (L) Lab - ReplicaSets (+ Lab Solution - ReplicaSets): includes the
   classic selector/label mismatch fix
 - (X) Deployments: deploy > RS > pod hierarchy; daily work
@@ -66,7 +66,7 @@ any 2025 lesson; its value is the kubeadm-clusters/ setup guides.
 - (L) Lab - Services (+ Lab Solution: Services): expose drills;
   remember `--name=<svc-name>` semantics from the cheatsheet
 - (X) Namespaces: what namespaces are; daily work (the DNS short-form
-  trick lives in 03-services-networking/service-dns.md)
+  trick lives in 03-services-networking/01-service-dns.md)
 - (L) Lab - Namespaces (+ Solution: Namespaces): -n habits
 - (W) Imperative vs Declarative: when to run vs when to write YAML;
   frames the whole exam speed strategy
@@ -191,7 +191,7 @@ any 2025 lesson; its value is the kubeadm-clusters/ setup guides.
 - (W) Backup and Restore Methods: what to back up and why etcd is the
   answer
 - (W) Working with ETCDCTL and ETCDUTL: snapshot save/restore with TLS
-  flags; matches 02-cluster-architecture/etcd-backup-restore.md
+  flags; matches 02-cluster-architecture/02-etcd-backup-restore.md
 - (L) Lab - Backup and Restore Methods: do this one twice
 - (S) Certification Exam Tip! / References: short articles
 
@@ -295,7 +295,7 @@ any 2025 lesson; its value is the kubeadm-clusters/ setup guides.
   rules
 - (L) Lab - Service Networking (+ Lab Solution)
 - (W) DNS in kubernetes: the record shapes; pairs with
-  03-services-networking/service-dns.md
+  03-services-networking/01-service-dns.md
 - (W) CoreDNS in Kubernetes: Corefile, the kube-dns Service, pod
   resolv.conf wiring
 - (L) Lab - CoreDNS in Kubernetes (+ Lab Solution - Explore DNS)
@@ -405,7 +405,7 @@ new topic to memorize; weight the labs over the videos.
 - (L) Lab - Troubleshoot Network
 
 Log every scenario that took real debugging in
-01-troubleshooting/scenarios.md.
+01-troubleshooting/02-scenarios.md.
 
 ## Other Topics (3)
 

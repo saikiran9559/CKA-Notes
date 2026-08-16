@@ -2,7 +2,7 @@
 
 One file per topic in this folder; the checklist below links to a
 topic's notes once they exist. Start with
-[components.md](components.md): every control plane component as a
+[01-components.md](01-components.md): every control plane component as a
 one-line memory hook, plus the create-a-deployment flow end to end.
 
 ## Checklist
@@ -18,4 +18,4 @@ one-line memory hook, plus the create-a-deployment flow end to end.
 - [ ] Use Helm and Kustomize to install cluster components
 - [ ] Understand extension interfaces (CNI, CSI, CRI)
 - [ ] Understand CRDs, install and configure operators
-- [ ] etcd backup and restore: [etcd-backup-restore.md](etcd-backup-restore.md)
+- [ ] etcd backup and restore: [02-etcd-backup-restore.md](02-etcd-backup-restore.md)

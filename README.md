@@ -39,8 +39,9 @@ open book (official docs only; see
 
 One folder per exam domain, ordered by weight. Each folder's README
 holds the topic checklist from the current (post February 2025)
-curriculum; each topic gets its own `.md` file next to it once there
-are notes for it, linked from the checklist.
+curriculum; each topic gets its own numbered `.md` file next to it
+once there are notes for it (`01-`, `02-`, ... = suggested reading
+order inside the folder), linked from the checklist.
 
 | Folder | Domain | Weight |
 |---|---|---|
@@ -65,4 +66,4 @@ watch/skip triage of the KodeKloud course modules.
 - Mark each checklist item: `[ ]` not started, `[~]` revised,
   `[x]` practiced hands-on.
 - Scenarios that took real debugging get a short write-up in
-  `01-troubleshooting/scenarios.md`; they make good blog material.
+  `01-troubleshooting/02-scenarios.md`; they make good blog material.

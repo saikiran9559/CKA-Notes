@@ -5,7 +5,7 @@ onto a harbor: worker nodes are cargo ships carrying containers, the
 control plane is the port that runs the fleet. Memory hooks first;
 detail only where the exam needs it. For where each component runs
 and where its config lives, see
-[component-locations.md](../01-troubleshooting/component-locations.md).
+[01-component-locations.md](../01-troubleshooting/01-component-locations.md).
 
 | Component | Remember it as | What it does |
 |---|---|---|

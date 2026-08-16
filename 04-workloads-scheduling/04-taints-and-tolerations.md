@@ -79,6 +79,20 @@ changed on a live pod, append-only (you may add tolerations to a
 running pod via edit/patch, never remove them). Adding one does not
 un-evict anything already gone, though.
 
+Operators: tolerations allow ONLY `Equal` (the default when omitted)
+and `Exists`. The keyword "operator" appears in three places with
+different allowed sets, and mixing them up is rejected at apply:
+
+| Where | Allowed operators |
+|---|---|
+| Tolerations | `Equal`, `Exists` |
+| Label selectors (`matchExpressions`) | `In`, `NotIn`, `Exists`, `DoesNotExist` |
+| Node affinity (`nodeSelectorTerms`) | `In`, `NotIn`, `Exists`, `DoesNotExist`, `Gt`, `Lt` |
+
+So `operator: In` inside a toleration is invalid, and `Equal` does
+not exist in matchExpressions (its equivalent is `In` with a single
+value).
+
 Gotchas:
 
 - All four values are STRINGS; double-quote them. Unquoted YAML

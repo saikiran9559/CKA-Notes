@@ -4,9 +4,10 @@ etcd 3.4+ defaults to the v3 API, so `export ETCDCTL_API=3` is no
 longer needed (older courses still teach it; it is harmless but
 obsolete, like the v2 commands `etcdctl backup/mk/mkdir/set`).
 
-In the exam, the command lives on the docs page at
+In the exam, both commands live on the docs page at
 `/docs/tasks/administer-cluster/configure-upgrade-etcd/`; Ctrl+F
-"snapshot save" jumps straight to it.
+"snapshot save" jumps to the backup command, "snapshot restore" to
+the restore command.
 
 What actually trips people is authentication. etcd only talks TLS, so
 every etcdctl call needs the CA cert plus a client cert and key:

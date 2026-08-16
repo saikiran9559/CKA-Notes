@@ -48,7 +48,8 @@ Habits that save minutes:
   retype it. Then edit names/images to match the question.
 - Ctrl+F inside a page for "kind:" or a field name; docs pages are
   long and scrolling wastes time. Example: on the etcd page, Ctrl+F
-  "snapshot save" jumps straight to the backup command.
+  "snapshot save" jumps straight to the backup command and
+  "snapshot restore" to the restore command.
 - Prefer the Tasks section over Concepts when you need a procedure
   (upgrade, etcd, DNS debugging); Tasks pages are command sequences.
 

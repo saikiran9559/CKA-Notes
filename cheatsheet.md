@@ -5,10 +5,24 @@ Run at exam start:
 ```sh
 export do="--dry-run=client -o yaml"
 export now="--force --grace-period=0"
+alias kgp='k get pods'
+alias kgn='k get nodes'
+alias kd='k describe'
+alias kaf='k apply -f'
+alias kn='k config set-context --current --namespace'
 ```
 
-`k` is already aliased to kubectl in the exam terminal. Always run the
-context-switch command given at the top of each question first.
+`k` is already aliased to kubectl in the exam terminal. Why these
+five and not twenty: kgp and kd are the two commands you run after
+every single change, kaf applies every file you generate, kgn opens
+every node-troubleshooting task, and kn kills the biggest silent
+time-sink, retyping `-n <namespace>` on every command (run
+`kn <namespace>` once per question, then stop typing -n; run `kn
+default` when done). More aliases than you can keep in muscle memory
+cost time instead of saving it.
+
+Always run the context-switch command given at the top of each
+question first, THEN kn into its namespace.
 
 ## Imperative skeletons
 

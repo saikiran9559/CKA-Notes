@@ -1,5 +1,8 @@
 # Services & Networking (20%)
 
+One file per topic in this folder; the checklist below links to a
+topic's notes once they exist.
+
 ## Checklist
 
 - [ ] Pod-to-pod connectivity basics
@@ -9,5 +12,3 @@
 - [ ] CoreDNS: config, resolution, debugging
 - [ ] Network policies: default deny, allow rules, selectors
 - [ ] CNI plugins: where configs live, picking one at install time
-
-## Notes

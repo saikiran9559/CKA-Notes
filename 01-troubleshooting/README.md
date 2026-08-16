@@ -1,5 +1,9 @@
 # Troubleshooting (30%)
 
+One file per topic in this folder; the checklist below links to a
+topic's notes once they exist. Debugging write-ups go in
+[scenarios.md](scenarios.md).
+
 ## Checklist
 
 - [ ] Troubleshoot clusters and nodes (NotReady node, kubelet down,
@@ -12,5 +16,3 @@
   crictl ps/logs, journalctl -u kubelet)
 - [ ] Troubleshoot services and networking (endpoints empty, selector
   mismatch, DNS via CoreDNS, kube-proxy)
-
-## Notes

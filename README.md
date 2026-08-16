@@ -6,13 +6,15 @@ Notes and command snippets are organized by exam domain; use the
 checklists to track your own progress.
 
 Exam: 2 hours, 15-20 hands-on tasks, 66% to pass, Kubernetes v1.35,
-open book (kubernetes.io docs only).
+open book (official docs only; see
+[exam-docs-navigation.md](exam-docs-navigation.md)).
 
 ## Layout
 
-One folder per exam domain, ordered by weight. Each file starts with a
-topic checklist from the current (post February 2025) curriculum and
-fills up with notes and commands as topics get revised.
+One folder per exam domain, ordered by weight. Each folder's README
+holds the topic checklist from the current (post February 2025)
+curriculum; each topic gets its own `.md` file next to it once there
+are notes for it, linked from the checklist.
 
 | Folder | Domain | Weight |
 |---|---|---|
@@ -23,7 +25,10 @@ fills up with notes and commands as topics get revised.
 | `05-storage/` | Storage | 10% |
 
 `cheatsheet.md` collects the imperative commands and aliases to drill
-until they are muscle memory.
+until they are muscle memory. `exam-docs-navigation.md` covers which
+documentation sites are allowed during the exam and how to find things
+in them fast. `course-plan.md` is a watch/skip triage of the KodeKloud
+course modules.
 
 ## Conventions
 

@@ -56,6 +56,8 @@ paste, paste again; never fix a staircase by hand.
 | `yy` / `3yy` then `p` | copy line(s), paste below: clone a container or volumeMount entry |
 | `dd` / `3dd` | delete line(s) |
 | `o` / `O` | new line below / above, straight into insert |
+| `r<char>` | replace ONE character in place, no insert mode (fix a digit or letter) |
+| `s` | delete the character and enter insert mode (replace one char with several) |
 | `cw` | change word (rename image, label value) |
 | `ci"` | change inside quotes |
 | `V` then `j/k` then `>` | select lines, indent right by one shiftwidth (`<` for left) |

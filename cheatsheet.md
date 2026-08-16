@@ -9,20 +9,21 @@ alias kgp='k get pods'
 alias kgn='k get nodes'
 alias kd='k describe'
 alias kaf='k apply -f'
-alias kn='k config set-context --current --namespace'
+alias kns='k config set-context --current --namespace'
 ```
 
 `k` is already aliased to kubectl in the exam terminal. Why these
 five and not twenty: kgp and kd are the two commands you run after
 every single change, kaf applies every file you generate, kgn opens
-every node-troubleshooting task, and kn kills the biggest silent
+every node-troubleshooting task, and kns kills the biggest silent
 time-sink, retyping `-n <namespace>` on every command (run
-`kn <namespace>` once per question, then stop typing -n; run `kn
-default` when done). More aliases than you can keep in muscle memory
-cost time instead of saving it.
+`kns <namespace>` once per question, then stop typing -n; run `kns
+default` when done). The name matches the kubens tool many people
+already have in their fingers. More aliases than you can keep in
+muscle memory cost time instead of saving it.
 
 Always run the context-switch command given at the top of each
-question first, THEN kn into its namespace.
+question first, THEN kns into its namespace.
 
 ### Extras worth stealing from bigger alias packs
 

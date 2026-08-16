@@ -6,6 +6,8 @@ topic's notes once they exist.
 ## Checklist
 
 - [ ] Deployments: rolling updates, rollbacks
+- [ ] ReplicaSets by hand and the apiVersion trap:
+  [replicaset-imperative.md](replicaset-imperative.md)
 - [ ] ConfigMaps and Secrets in workloads
 - [ ] Workload autoscaling (HPA)
 - [ ] Self-healing primitives: probes, restart policies

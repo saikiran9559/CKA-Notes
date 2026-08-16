@@ -21,3 +21,5 @@ topic's notes once they exist.
   [04-taints-and-tolerations.md](04-taints-and-tolerations.md)
 - [ ] Node selectors and node affinity:
   [05-node-selectors-and-affinity.md](05-node-selectors-and-affinity.md)
+- [ ] Affinity vs taints, and the dedicated-node recipe:
+  [06-affinity-vs-taints.md](06-affinity-vs-taints.md)

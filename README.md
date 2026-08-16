@@ -23,9 +23,10 @@ open book (official docs only; see
   against the Linux Foundation policy, every docs path tested against
   the live site.
 - Honest about sources: a watch/skip triage of the popular KodeKloud
-  course ([course-plan.md](course-plan.md)) tells experienced users
-  which videos to skip and which gaps the course does not cover at
-  all.
+  course ([course-plan.md](course-plan.md)), checked against the
+  site's 2025-updated lesson list, tells experienced users which
+  videos to skip, which "(2025 Updates)" lessons are mandatory, and
+  where the course's companion GitHub repo silently lags behind.
 - Written after doing, not while watching: commands come with the
   context that trips people in practice (TLS flags for etcdctl, where
   static pod manifests live), logged in real debugging write-ups.

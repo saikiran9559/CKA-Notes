@@ -18,6 +18,12 @@ k get po --show-labels                         # see what is there first
 k get po -A -l <key>=<value> --no-headers | wc -l   # count-style questions
 ```
 
+`-l` is the short form of `--selector`; they are the same flag. Do
+not confuse either with `--field-selector`, which queries object
+fields, not labels; its exam use is
+`k get po -A --field-selector spec.nodeName=<node-name>` to list all
+pods on a node.
+
 Add and remove labels imperatively (nodes for affinity questions,
 pods for selector fixes):
 

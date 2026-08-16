@@ -27,16 +27,20 @@ box, not via a bookmark bar or Google.
 Each exam question links the relevant doc page directly; try that link
 first before searching. When searching, short exact terms work best:
 
-| Need | Search term on kubernetes.io/docs | Lands on |
+| Need | Search term | Page (under kubernetes.io) |
 |---|---|---|
-| kubectl syntax dump | "quick reference" | Reference > kubectl Quick Reference (the old cheat sheet) |
-| etcd backup | "operating etcd" | Tasks > Operating etcd clusters (snapshot commands) |
-| cluster upgrade | "upgrade kubeadm" | Tasks > Upgrading kubeadm clusters (full command sequence) |
-| PV/PVC YAML | "persistent volumes" | Concepts > Storage (copy-paste manifests) |
-| network policy YAML | "network policies" | Concepts page with a full default-deny example |
-| RBAC | "rbac" | Reference > RBAC (Role/RoleBinding examples) |
-| ConfigMap in pod | "configure pod configmap" | Tasks page with every mount variant |
+| kubectl syntax dump | "quick reference" | /docs/reference/kubectl/quick-reference/ |
+| etcd backup/restore | "operating etcd" | /docs/tasks/administer-cluster/configure-upgrade-etcd/ |
+| cluster upgrade | "upgrade kubeadm" | /docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/ |
+| PV/PVC YAML | "persistent volumes" | /docs/concepts/storage/persistent-volumes/ |
+| network policy YAML | "network policies" | /docs/concepts/services-networking/network-policies/ |
+| RBAC examples | "rbac" | /docs/reference/access-authn-authz/rbac/ |
+| ConfigMap in pod | "configure pod configmap" | /docs/tasks/configure-pod-container/configure-pod-configmap/ |
 | DaemonSet/probes/etc | resource name | Concepts page; Ctrl+F for "kind:" to jump to YAML |
+
+Watch out: page titles and URL slugs differ. The etcd page is titled
+"Operating etcd clusters for Kubernetes" but lives at
+configure-upgrade-etcd; search by title words, verify by content.
 
 Habits that save minutes:
 

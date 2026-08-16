@@ -8,8 +8,8 @@ topic's notes once they exist. Debugging write-ups go in
 
 - [ ] Troubleshoot clusters and nodes (NotReady node, kubelet down,
   certs expired, disk pressure)
-- [ ] Troubleshoot cluster components (apiserver, controller-manager,
-  scheduler as static pods in /etc/kubernetes/manifests)
+- [ ] Troubleshoot cluster components:
+  [component-locations.md](component-locations.md)
 - [ ] Monitor cluster and application resource usage (kubectl top,
   metrics-server)
 - [ ] Manage and evaluate container output streams (kubectl logs,

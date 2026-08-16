@@ -24,6 +24,28 @@ cost time instead of saving it.
 Always run the context-switch command given at the top of each
 question first, THEN kn into its namespace.
 
+### Extras worth stealing from bigger alias packs
+
+Dotfile collections float around with 25+ kubectl aliases. Most are
+dead weight under exam pressure, but three earn a slot if they are
+already muscle memory for you:
+
+```sh
+alias klf='k logs --tail=200 -f'        # follow logs, capped backlog
+alias kbad='k get po -A | grep -v Running'   # every not-healthy pod
+alias ktp='k top pod'                   # monitoring-domain questions
+```
+
+Two warnings before importing someone else's pack:
+
+- Alias collisions bite: many packs define `kd` as `kubectl delete`
+  while others (and this cheatsheet) use it for `describe`. Pick ONE
+  meaning and drill it; describing when you meant deleting is
+  harmless, the reverse is not.
+- Never one-keystroke a destructive command in the exam. Type
+  `k delete` in full every time; the seconds it costs are insurance
+  against deleting the wrong resource on a graded cluster.
+
 ## Imperative skeletons
 
 ```sh

@@ -19,3 +19,5 @@ topic's notes once they exist.
   [03-labels-and-selectors.md](03-labels-and-selectors.md)
 - [ ] Taints and tolerations:
   [04-taints-and-tolerations.md](04-taints-and-tolerations.md)
+- [ ] Node selectors and node affinity:
+  [05-node-selectors-and-affinity.md](05-node-selectors-and-affinity.md)

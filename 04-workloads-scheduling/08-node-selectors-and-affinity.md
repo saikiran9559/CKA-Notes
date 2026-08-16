@@ -91,6 +91,6 @@ Affinity/nodeSelector pull a pod toward nodes but do nothing to keep
 OTHER pods away. Dedicating a node exclusively takes both: taint the
 node (repel everyone) AND give the workload a toleration plus
 affinity (allow and attract it). See
-[06-taints-and-tolerations.md](06-taints-and-tolerations.md). And
-[05-manual-scheduling.md](05-manual-scheduling.md)'s `nodeName`
+[07-taints-and-tolerations.md](07-taints-and-tolerations.md). And
+[06-manual-scheduling.md](06-manual-scheduling.md)'s `nodeName`
 bypasses all of this, scheduler included.

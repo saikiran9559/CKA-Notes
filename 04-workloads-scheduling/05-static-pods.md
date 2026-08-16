@@ -50,7 +50,7 @@ the folder; saving the file IS the deploy.
 
 Both run without you creating pods via the apiserver, but: static
 pods belong to one node's kubelet and need the file per node;
-DaemonSets ([03-daemonsets.md](03-daemonsets.md)) are a cluster-level
+DaemonSets ([04-daemonsets.md](04-daemonsets.md)) are a cluster-level
 controller that covers all nodes with one object. "Deploy on every
 node" = DaemonSet; "create a pod on node X that survives without the
 control plane" = static pod.

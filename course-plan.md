@@ -53,7 +53,7 @@ any 2025 lesson; its value is the kubeadm-clusters/ setup guides.
   only if the KodeKloud lab interface is new to you
 - (L) Lab - Pods (+ Lab Solution - Pods): first speed drill
 - (X) ReplicaSets: RS vs RC theory; instead read
-  04-workloads-scheduling/02-replicaset-imperative.md for the exam angle
+  04-workloads-scheduling/03-replicaset-imperative.md for the exam angle
 - (L) Lab - ReplicaSets (+ Lab Solution - ReplicaSets): includes the
   classic selector/label mismatch fix
 - (X) Deployments: deploy > RS > pod hierarchy; daily work

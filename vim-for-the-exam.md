@@ -60,6 +60,8 @@ paste, paste again; never fix a staircase by hand.
 | `ci"` | change inside quotes |
 | `V` then `j/k` then `>` | select lines, indent right by one shiftwidth (`<` for left) |
 | `gv` | reselect the same block (repeat indent: `gv >`) |
+| `10>>` then `.` | indent 10 lines without visual mode, `.` repeats for the next level |
+| `>}` | indent from cursor to the next blank line (a whole pasted block) |
 | `.` | repeat last change |
 | `u` / `Ctrl+r` | undo / redo: undo generously, hand-fixing is slower |
 | `:%s/old/new/g` | replace everywhere (rename an app label across the manifest) |

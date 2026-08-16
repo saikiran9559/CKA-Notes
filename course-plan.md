@@ -1,158 +1,336 @@
-# KodeKloud course: watch or skip
+# KodeKloud course: every lesson, watch or skip
 
-Triage of the KodeKloud CKA course for someone who runs Kubernetes
-daily but rarely touches the cluster-admin side. Three levels: WATCH
-(real gap), SKIM (know it, verify exam-level details at 1.5x-2x),
-SKIP (daily routine or obsolete).
+Complete lesson-by-lesson triage of the KodeKloud CKA course as it
+appears on learn.kodekloud.com (2025 updated edition: 17 modules,
+~305 lessons, ~26h of video). Lesson names below match the site
+exactly, in site order. Written for someone who runs Kubernetes daily
+but rarely touches the cluster-admin side.
 
-This follows the course as it appears on learn.kodekloud.com (2025
-updated edition, 17 modules, ~305 lessons including labs). The site's
-lesson list is unnumbered and interleaves labs with videos, so find
-lessons by module + title. Important: the course's companion GitHub
-repo (kodekloudhub/certified-kubernetes-administrator-course) has NOT
-caught up with the 2025 update; it is still useful for the
-kubeadm-clusters/ setup guides, but it has no notes for Gateway API,
-Helm, Kustomize, autoscaling, or admission controllers. The site
-course covers all of these in lessons marked "(2025 Updates)": treat
-every such lesson as WATCH, they map one-to-one to the new exam
-topics.
+Markers:
 
-Labs are not videos: do every lab even in SKIP modules, they are the
-actual prep.
+- **W** watch (real gap or exam favorite)
+- **S** skim at 1.5x-2x (familiar; verifying exam-level details)
+- **X** skip (daily routine, obsolete, or logistics)
+- **L** lab: DO IT, whatever the module. Labs are the actual prep.
+  Watch a "Lab Solution" video only when the lab hurt; they are long.
 
-## Introduction: SKIP
+Lessons tagged "(2025 Updates)" map straight to new exam topics:
+never skip those. The course's companion GitHub repo has no notes for
+any 2025 lesson; its value is the kubeadm-clusters/ setup guides.
 
-Course logistics only.
+## Introduction (4)
 
-## Core Concepts: mostly SKIP
+- X Course Introduction
+- X Certification
+- X Discount & Certification Details
+- X How to Reach Out to KodeKloud and Engage with the Community
 
-- SKIM: Cluster Architecture: quick component overview, good warm-up
-- SKIP: Docker vs ContainerD, ETCD for Beginners (see note below on
-  crictl), Pods, Pods with YAML, ReplicaSets, Deployments,
-  Namespaces, Services: this is daily work
-- WATCH: ETCD in Kubernetes and the ETCD Commands note (feeds the
-  etcd backup/restore exam task)
-- SKIM: Kube API Server, Kube Controller Manager, Kube Scheduler,
-  Kubelet, Kube Proxy: only for where configs/manifests live
-  (/etc/kubernetes/manifests), which matters for troubleshooting
-- WATCH: Certification Tips - Imperative Commands with kubectl,
-  Kubectl Explain Command, Kubectl Apply Command: speed technique,
-  pays for itself in the exam
-- Catch-up from the skipped Docker videos: 10 minutes of crictl on
-  any node (crictl ps -a, crictl logs)
+## Core Concepts (42)
 
-## Scheduling: half and half
+- X Core Concepts - Section Introduction
+- S Cluster Architecture (component overview warm-up)
+- X Docker-vs-ContainerD
+- X A Note on Docker Deprecation (instead: 10 min of crictl on a node)
+- X ETCD for Beginners
+- W ETCD in Kubernetes
+- W ETCD - Commands (Optional) (note: obsolete v2/API-version parts,
+  see 02-cluster-architecture/etcd-backup-restore.md)
+- S Kube API Server / Kube Controller Manager / Kube Scheduler /
+  Kubelet / Kube Proxy (five short videos; the exam-relevant part is
+  where configs live, see 01-troubleshooting/component-locations.md)
+- X Pods, Pods With YAML, Demo - Pods With YAML
+- X Practice Test Introduction (watch once only if the lab UI is new)
+- L Lab - Pods (+ Lab Solution - Pods)
+- X ReplicaSets (instead read
+  04-workloads-scheduling/replicaset-imperative.md)
+- L Lab - ReplicaSets (+ Lab Solution - ReplicaSets)
+- X Deployments
+- S Certification Tip!
+- L Lab- Deployments (+ Lab Solution: Deployment)
+- X Services, Services Cluster IP, Services - Loadbalancer
+- L Lab - Services (+ Lab Solution: Services)
+- X Namespaces
+- L Lab - Namespaces (+ Solution: Namespaces)
+- W Imperative vs Declarative
+- W Certification Tips - Imperative Commands With Kubectl
+- W Kubectl Explain Command
+- L Lab - Imperative Commands (+ Lab Solution: Imperative Commands)
+- W Kubectl Apply Command (three-way merge, why not to mix imperative
+  edits into applied objects)
+- S A Quick Reminder
+- S Notes available at KodeKloud Notes / Reference Notes for lectures
+  and labs (bookmark the notes site once)
 
-- SKIP: Labels and Selectors, Node Selectors: daily work
-- SKIM: Taints and Tolerations, Node Affinity, Resource Limits,
-  DaemonSets: familiar, but exam wants exact syntax from memory
-- WATCH: Manual Scheduling (nodeName), Static Pods, Multiple
-  Schedulers, Configuring Schedulers: rarely used at work, exam
-  favorites
-- WATCH: (2025 Updates) Validating and Mutating Admission Controllers
-  plus its lab: new material added for the current exam
+## Scheduling (38)
 
-## Logging & Monitoring: SKIM
+- X Scheduling - Section Introduction
+- W Manual Scheduling
+- L Lab - Manual Scheduling (+ Lab Solution)
+- X Labels and Selectors
+- L Lab - Labels and Selectors (+ Lab Solution)
+- S Taints and Tolerations
+- L Lab - Taints and Tolerations (+ Lab Solution)
+- X Node Selectors
+- S Node Affinity
+- L Lab - Node Affinity (+ Lab Solution)
+- S Taints and Tolerations vs Node Affinity
+- S Resource Requirements
+- S A Quick Note on editing PODs and Deployments
+- L Lab - Resource Limits (+ Lab Solution)
+- S DaemonSets
+- L Lab - DaemonSets (+ Lab Solution)
+- W Static Pods
+- L Lab - Static Pods (+ Lab Solution)
+- W Priority Classes (new)
+- L Lab - Priority Classes (new)
+- W Multiple Schedulers
+- L Lab - Multiple Schedulers (+ Lab Solution)
+- W (2025 Updates) Validating and Mutating Admission Controllers
+- L (2025 Updates) Lab - Validating and Mutating Admission
+  Controllers (+ Lab Solution)
+- Note: ~5 lessons between Multiple Schedulers and the Admission
+  Controllers block (likely the Scheduler Profiles set) fell between
+  captured frames; treat anything there as W and fix this list while
+  watching.
 
-Short module (7 lessons). kubectl top needs metrics-server; kubectl
-logs -f basics. One pass at 1.5x.
+## Logging & Monitoring (7)
 
-## Application Lifecycle Management: mostly SKIP
+- X Logging and Monitoring - Section Introduction
+- S Monitoring Cluster Components
+- L Lab - Monitoring Cluster Components (+ Lab Solution)
+- S Managing Application Logs
+- L Lab - Managing Application Logs (+ Lab Solution: Logging)
 
-- SKIP: Rolling updates and rollback, env variables, ConfigMaps,
-  Secrets, self-healing: daily work
-- WATCH: Commands and Arguments (Docker and Kubernetes): the
-  ENTRYPOINT/CMD vs command/args mapping is a classic exam trip
-- WATCH: (2025 Updates) Introduction to Autoscaling and Horizontal
-  Pod Autoscaler (HPA) plus the scaling labs: on the current
-  curriculum
-- SKIM: Multi-container pods, design patterns, Init containers;
-  Demo: Encrypting Secret Data at Rest is optional (leans CKS)
+## Application Lifecycle Management (34)
 
-## Cluster Maintenance: WATCH ALL
+- X Application Lifecycle Management - Section Introduction
+- X Rolling Updates and Rollbacks
+- L Lab - Rolling Updates and Rollbacks (+ Lab Solution)
+- S Configure Applications
+- W Commands and Arguments in Docker
+- W Commands and Arguments in Kubernetes (ENTRYPOINT/CMD vs
+  command/args is a classic exam trip)
+- L Lab - Commands and Arguments (+ Lab Solution)
+- X Configuring Environment Variables in Applications
+- X Configuring ConfigMaps in Applications
+- L Lab - Env Variables (+ Lab Solution)
+- X Secrets
+- L Lab - Secrets (+ Lab Solution; "Additional Resource" note: skim)
+- X Demo: Encrypting Secret Data at Rest (18 min, leans CKS)
+- S A note on Secrets
+- S Multi-Container Pods
+- S Multi-Container Pods Design Patterns
+- L Lab - Multi Container Pods
+- S Init Containers
+- L Lab - Init Containers (+ Lab Solution)
+- S Self-Healing Applications
+- W (2025 Updates) Introduction to Autoscaling
+- W (2025 Updates) Horizontal Pod Autoscaler (HPA)
+- L Lab - Manual Scaling
+- L Lab - HPA
+- W (2025 Updates) In-place Resize of Pods
+- W (2025 Updates) Vertical Pod Autoscaling (VPA)
+- L Lab - Install VPA
+- L Lab - Modifying CPU resources in VPA
 
-The core gap. OS Upgrades (drain/cordon/uncordon), Kubernetes
-Software Versions, Cluster Upgrade Process, Backup and Restore
-Methods, and Working with ETCDCTL and ETCDUTL (updated for etcdutl,
-matching the current restore flow). Do the backup-and-restore lab
-twice.
+## Cluster Maintenance (15): the core gap, everything W
 
-## Security: WATCH most
+- W Cluster Maintenance - Section Introduction
+- W OS Upgrades (drain, cordon, uncordon)
+- L Lab - OS Upgrades (+ Lab Solution)
+- W Kubernetes Releases
+- S References
+- W Cluster Upgrade Introduction
+- W Demo - Cluster Upgrade
+- L Lab - Cluster Upgrade Process (+ Lab Solution)
+- W Backup and Restore Methods
+- W Working with ETCDCTL and ETCDUTL (matches
+  02-cluster-architecture/etcd-backup-restore.md)
+- L Lab - Backup and Restore Methods (do this one twice)
+- S Certification Exam Tip! / References
 
-Big module (44 lessons).
+## Security (44)
 
-- WATCH: TLS Introduction through Certificate Creation and View
-  Certificate Details; then Certificates API, API Groups,
-  Authorization, RBAC, Cluster Roles, Service Accounts, Network
-  Policies and Developing Network Policies
-- SKIM: Security Primitives, Authentication, TLS Basics, kubeconfig,
-  Image Security, Security in Docker prerequisite, Security Contexts,
-  kubectx/kubens
-- Cert expiry and openssl x509 inspection show up in troubleshooting
-  questions; do not skip the certificate videos
+- X Security - Section Introduction
+- S Kubernetes Security Primitives
+- S Authentication
+- W TLS Introduction
+- S TLS Basics (20 min; skim unless TLS is shaky)
+- W TLS in Kubernetes
+- W TLS in Kubernetes - Certificate Creation
+- W View Certificate Details (cert expiry shows up in
+  troubleshooting questions)
+- S Certificate Health Check Spreadsheet
+- L Lab - View Certificate Details (+ Lab Solution)
+- W Certificates API
+- L Lab - Certificates API (+ Lab Solution)
+- S KubeConfig
+- L Lab - KubeConfig (+ Lab Solution)
+- W API Groups
+- W Authorization
+- W Role-Based Access Controls
+- L Lab - Role-Based Access Controls (+ the 13:28 walkthrough video)
+- W Cluster Roles
+- L Lab - Cluster Roles (+ Lab Solution)
+- W Service Accounts
+- L Lab - Service Accounts (+ Lab Solution)
+- S Image Security
+- L Lab - Image Security (+ Lab Solution)
+- X Prerequisite - Security in Docker
+- S Security Contexts
+- L Lab - Security Contexts (+ Lab Solution)
+- W Network Policies
+- W Developing Network Policies
+- L Lab - Network Policies (+ Lab Solution)
+- S Kubectx and Kubens - Command line Utilities
+- W (2025 Updates) Custom Resource Definition (CRD)
+- L (2025 Updates) Lab - Custom Resource Definition
+- W (2025 Updates) Custom Controllers
+- W (2025 Updates) Operator Framework
 
-## Storage: WATCH the Kubernetes half
+## Storage (14)
 
-- SKIP: the Docker storage prerequisites
-- WATCH: CSI, Volumes, Persistent Volumes, PVC, Using PVC in Pods,
-  Storage Class
-- Small domain (10%) but easy points; syntax from memory
+- X Storage - Section Introduction
+- X Docker Storage - Introduction / Storage in Docker / Volume Driver
+  Plugins in Docker
+- W Container Storage Interface
+- W Volumes
+- W Persistent Volumes
+- W Persistent Volume Claims
+- W Using PVC in Pods
+- L Lab - Persistent Volume Claims (+ Lab Solution)
+- W Storage Class
+- L Lab - Storage Class (+ Lab Solution)
 
-## Networking: selective
+## Networking (35)
 
-Big module (35 lessons).
+- X Networking - Introduction
+- X Prerequisite Switching, Routing, Gateways CNI in kubernetes
+- X Prerequisite DNS
+- S Prerequisite - CoreDNS
+- X Prerequisite Network Namespaces / FAQ / Prerequisite Docker
+  Networking
+- W Prerequisite CNI
+- W Cluster Networking
+- W Important Note about CNI and CKA Exam
+- L Lab - Explore Environment (+ Lab Solution)
+- W Pod Networking
+- W CNI in kubernetes
+- L Lab - Test CNI (+ Lab Solution - Explore CNI)
+- S ipam
+- L Lab - Networking CNIs (new)
+- W Service Networking
+- L Lab - Service Networking (+ Lab Solution)
+- W DNS in kubernetes
+- W CoreDNS in Kubernetes
+- L Lab - CoreDNS in Kubernetes (+ Lab Solution - Explore DNS)
+- W Ingress (22 min but dense)
+- S Article: Ingress / Ingress - Annotations and rewrite-target
+- L Lab - CKA - Ingress Networking - 1 (+ Lab Solution)
+- L Lab - CKA Ingress Networking - 2 (+ Lab Solution)
+- W (2025 Updates) Introduction to Gateway API
+- W (2025 Updates) Practical Guide to Gateway API
+- L (2025 Updates) Lab - Gateway API
+- Note: no Weave lessons remain in the site edition; only the old
+  GitHub repo still teaches Weave. Nothing to skip anymore.
 
-- SKIP: the prerequisite videos (switching/routing, DNS, network
-  namespaces, Docker networking): familiar ground (the CoreDNS
-  prerequisite is worth a skim)
-- WATCH: Cluster Networking, Pod Networking, CNI in Kubernetes,
-  Service Networking, DNS in Kubernetes, CoreDNS in Kubernetes,
-  Ingress and both CKA Ingress labs
-- WATCH: (2025 Updates) Introduction to Gateway API, Practical Guide
-  to Gateway API, and the Gateway API lab: new exam topic
-- SKIP: any Weave-specific CNI lessons if present: Weave is retired
-  and off the exam
+## Design and Install a Kubernetes Cluster (5)
 
-## Design and Install a Kubernetes Cluster: SKIM
+- S Designing a Kubernetes Cluster
+- S Choosing Kubernetes Infrastructure
+- S Configuring High Availability
+- W ETCD in HA (stacked vs external topology)
+- X Important Update: Kubernetes the Hard Way
 
-Conceptual (5 lessons). Watch ETCD in HA (stacked vs external
-topology); skim the rest.
+## Install "Kubernetes the kubeadm way" (6)
 
-## Install Kubernetes the kubeadm way: WATCH + DO
+- W Deployment With kubeadm - Introduction
+- S Resources
+- S Deployment With Kubeadm - Provision VMs With Vagrant (use the
+  repo's kubeadm-clusters/ guide for your own machine instead)
+- W Demo - Deployment With Kubeadm
+- L Lab - Deploy a Kubernetes Cluster using Kubeadm (+ Lab Solution),
+  then ALSO build one for real outside the lab
 
-Watch the demo, then actually build the cluster; the companion repo's
-kubeadm-clusters/ guides (virtualbox, apple-silicon, aws variants)
-are maintained and walk through it end to end.
+## Helm Basics (2025 Updates) (11): all new, watch all
 
-## Helm Basics (2025 Updates): WATCH ALL
+- W Helm - Introduction
+- W Installation and Configuration
+- L Lab: Installing Helm
+- S A quick note about Helm2 vs Helm3
+- W Helm Components
+- W Helm charts
+- W Working with Helm: basics
+- W Customizing chart parameters
+- L Lab: using Helm to deploy a chart
+- W Lifecycle management with Helm
+- L Lab: upgrading a helm chart
 
-New module for the current exam: Helm charts, Working with Helm
-basics, Customizing chart parameters, Lifecycle management with Helm,
-plus the deploy and upgrade labs. Helm docs ARE available during the
-exam (helm.sh/docs).
+Helm docs ARE available during the exam (helm.sh/docs).
 
-## Kustomize Basics (2025 Updates): WATCH ALL
+## Kustomize Basics (2025 Updates) (22): all new, labs matter most
 
-New module (22 lessons): problem statement, Kustomize vs Helm, the
-kustomization.yaml file, transformers, patches, overlays, components,
-with labs. Extra weight here: the Kustomize docs are NOT available
-during the exam, so this is the one new topic that must be memorized,
-labs matter more than the videos.
+Kustomize docs are NOT available during the exam, so this is the one
+new topic to memorize; weight the labs over the videos.
 
-## Troubleshooting: WATCH ALL + DO ALL
+- W Kustomize Problem Statement and Ideology
+- W Kustomize vs Helm
+- W Installation/Setup
+- W The kustomization.yaml File
+- W Kustomize Output
+- W Kustomize ApiVersion and Kind
+- W Managing Directories
+- S Managing Directories Demo
+- L Lab: Managing Directories(Kustomize)
+- W Common Transformers
+- W Image Transformers
+- S Transformers Demo
+- L Lab: Transformers
+- W Patches Intro
+- W Different Types of Patches
+- W Patches Dictionary
+- W Patches List
+- L Lab: Patches
+- W Overlays
+- L Lab: Overlay
+- W Components
+- L Lab: Components
 
-Biggest exam domain (30%), 12 lessons: Application Failure, Control
-Plane Failure, Worker Node Failure with their labs and long-form lab
-solutions. Do every lab; log the interesting ones in
+## Troubleshooting (12): biggest exam domain, everything W + L
+
+- W Troubleshooting - Section Introduction
+- W Application Failure
+- L Lab - Application Failure (+ the 28-min Lab Solution: worth it)
+- W Control Plane Failure
+- L Lab - Control Plane Failure (+ Lab Solution)
+- W Worker Node Failure
+- L Lab - Worker Node Failure (+ Lab Solutions)
+- W Network Troubleshooting
+- L Lab - Troubleshoot Network
+
+Log every scenario that took real debugging in
 01-troubleshooting/scenarios.md.
 
-## Mock Exams: DO ALL
+## Other Topics (3)
 
-Mock Exams 1-3, each with a step-by-step solutions video. Schedule
-them in week 3-4 before killer.sh; watch the solution videos even for
-questions answered correctly, they show faster routes.
+- W Prerequisites - JSON PATH
+- W JSON Path in Kubernetes
+- L Lab - JSON Path in Kubernetes (-o jsonpath/custom-columns
+  questions are free points)
 
-## Gaps the course still has
+## Lightning Labs (2)
 
-CRDs and operators get little coverage even in the 2025 edition;
-cover them from kubernetes.io docs and killercoda scenarios.
+- S Lightning Lab Introduction
+- L Lightning Lab - 1
+
+## Mock Exams (11): do all, week 3-4, before killer.sh
+
+- S Mock Exam - Introduction
+- L Mock Exam - 1, then W Mock Exam-1: Step-by-Step Solutions
+- L Mock Exam - 2, then W Mock Exam-2: Step-by-Step Solutions
+- L Mock Exam - 3, then W Mock Exam-3: Step-by-Step Solutions
+- Watch the solution videos even for questions answered correctly;
+  they show faster routes.
+- S What's Next? / All the Best! / Continue Your Preparation with Our
+  Ultimate Mock Exam! / Kubernetes Update and Project Videos - Your
+  Essential Guide

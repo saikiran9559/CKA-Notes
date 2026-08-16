@@ -13,3 +13,5 @@ topic's notes once they exist.
 - [ ] Self-healing primitives: probes, restart policies
 - [ ] Pod admission and scheduling: requests/limits, nodeSelector,
   affinity, taints and tolerations, priority
+- [ ] Manual scheduling with nodeName:
+  [manual-scheduling.md](manual-scheduling.md)

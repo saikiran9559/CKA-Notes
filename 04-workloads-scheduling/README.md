@@ -15,3 +15,5 @@ topic's notes once they exist.
   affinity, taints and tolerations, priority
 - [ ] Manual scheduling with nodeName:
   [01-manual-scheduling.md](01-manual-scheduling.md)
+- [ ] Labels, selectors, and the two selector syntaxes:
+  [03-labels-and-selectors.md](03-labels-and-selectors.md)

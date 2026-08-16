@@ -33,15 +33,51 @@ NoExecute tolerations can carry `tolerationSeconds`: tolerate the
 taint for N seconds, then get evicted anyway (how node-failure
 eviction works under the hood).
 
-## Toleration YAML (under pod `spec`)
+## Writing tolerations
+
+Declarative (the only first-class way): a `tolerations` list under
+pod `spec`, at the same level as `containers`. In a Deployment it
+goes under `spec.template.spec`:
 
 ```yaml
-tolerations:
-- key: "<key>"
-  operator: "Equal"
-  value: "<value>"
-  effect: "NoSchedule"
+spec:
+  tolerations:
+  - key: "<key>"
+    operator: "Equal"
+    value: "<value>"
+    effect: "NoSchedule"
+  containers:
+  - name: <container-name>
+    image: <image>
 ```
+
+Exists variant (tolerates any value of the key; no `value` line):
+
+```yaml
+  tolerations:
+  - key: "<key>"
+    operator: "Exists"
+    effect: "NoSchedule"
+```
+
+Imperative: there is NO `k taint`-style command for tolerations, and
+no flag on run/create. The exam-speed routes:
+
+```sh
+# generate, then add the tolerations block in vim
+k run <pod-name> --image=<image> $do > pod.yaml
+
+# deployments: edit live, template change triggers a rollout
+k edit deploy <deploy-name>
+
+# one-liner when you know the JSON shape (deployments)
+k patch deploy <deploy-name> --patch '{"spec":{"template":{"spec":{"tolerations":[{"key":"<key>","operator":"Equal","value":"<value>","effect":"NoSchedule"}]}}}}'
+```
+
+Odd but useful: tolerations are one of the few pod fields that CAN be
+changed on a live pod, append-only (you may add tolerations to a
+running pod via edit/patch, never remove them). Adding one does not
+un-evict anything already gone, though.
 
 Gotchas:
 

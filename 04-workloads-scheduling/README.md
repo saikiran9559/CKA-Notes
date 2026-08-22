@@ -29,7 +29,8 @@ checklist below links to a topic's notes once they exist.
   [14-probes.md](14-probes.md)
 - [ ] Workload autoscaling, HPA/VPA/in-place resize:
   [15-autoscaling.md](15-autoscaling.md)
-- [ ] ConfigMaps and Secrets in workloads
+- [ ] ConfigMaps and Secrets in workloads:
+  [16-configmaps-and-secrets.md](16-configmaps-and-secrets.md)
 - [ ] Pod admission: requests/limits
 - [ ] Priority classes and preemption:
   [10-priority-classes.md](10-priority-classes.md)

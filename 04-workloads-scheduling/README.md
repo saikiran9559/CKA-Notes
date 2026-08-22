@@ -24,4 +24,6 @@ checklist below links to a topic's notes once they exist.
 - [ ] ConfigMaps and Secrets in workloads
 - [ ] Workload autoscaling (HPA)
 - [ ] Self-healing primitives: probes, restart policies
-- [ ] Pod admission: requests/limits, priority classes
+- [ ] Pod admission: requests/limits
+- [ ] Priority classes and preemption:
+  [10-priority-classes.md](10-priority-classes.md)

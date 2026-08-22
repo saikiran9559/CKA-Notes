@@ -27,3 +27,5 @@ checklist below links to a topic's notes once they exist.
 - [ ] Pod admission: requests/limits
 - [ ] Priority classes and preemption:
   [10-priority-classes.md](10-priority-classes.md)
+- [ ] Multiple schedulers and scheduler profiles:
+  [11-multiple-schedulers.md](11-multiple-schedulers.md)

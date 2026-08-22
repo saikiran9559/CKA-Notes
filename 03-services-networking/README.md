@@ -6,7 +6,8 @@ topic's notes once they exist.
 ## Checklist
 
 - [ ] Pod-to-pod connectivity basics
-- [ ] Services: ClusterIP, NodePort, LoadBalancer; endpoints
+- [ ] Services: ClusterIP, NodePort, LoadBalancer; endpoints:
+  [02-service-types-and-ports.md](02-service-types-and-ports.md)
 - [ ] Gateway API: GatewayClass, Gateway, HTTPRoute
 - [ ] Ingress controllers and Ingress resources
 - [ ] CoreDNS: config, resolution, debugging; service DNS names:

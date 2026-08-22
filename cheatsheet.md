@@ -89,6 +89,19 @@ Two wrinkles:
   rollout, no delete needed. `k set image deploy/<deploy-name>
   <container-name>=<image>` does the common case in one line.
 
+## create vs apply vs replace
+
+- `k create -f`: errors if the object exists.
+- `k replace -f`: full swap; errors if it does NOT exist.
+- `k apply -f`: create-or-update; the default choice for files. It
+  stores what you applied in the
+  `kubectl.kubernetes.io/last-applied-configuration` annotation and
+  merges three ways (your file, the live object, the last-applied
+  copy), which is how it knows a field you DELETED from the file
+  should be removed live, while fields added by controllers stay.
+  Mixing `create`/`edit` with later `apply` breaks that bookkeeping,
+  same drift story as the editing section above.
+
 ## Investigating a resource
 
 `k describe` first: unlike `k get -o yaml` it shows the **Events**

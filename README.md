@@ -67,3 +67,7 @@ watch/skip triage of the KodeKloud course modules.
   `[x]` practiced hands-on.
 - Scenarios that took real debugging get a short write-up in
   `01-troubleshooting/02-scenarios.md`; they make good blog material.
+- When a note documents a config field or flag, it also states the
+  DEFAULT used when the field is omitted; defaults are what exam
+  questions probe, and knowing them is what lets you skip typing
+  fields.

@@ -60,7 +60,9 @@ k create secret generic <secret-name> --from-literal=<key>=<value> $do
 In `expose`, the positional `<deploy-name>` is the EXISTING workload
 being exposed; the new Service's name comes from `--name` (defaults
 to the workload's name if omitted). The Service selector is copied
-from the workload's labels automatically.
+from the workload's labels automatically. Other defaults when
+omitted: `--type` is ClusterIP, `--target-port` equals `--port`. In
+`create deploy`, omitted `--replicas` means 1.
 
 ```sh
 ```

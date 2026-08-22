@@ -19,3 +19,5 @@ one-line memory hook, plus the create-a-deployment flow end to end.
 - [ ] Understand extension interfaces (CNI, CSI, CRI)
 - [ ] Understand CRDs, install and configure operators
 - [ ] etcd backup and restore: [02-etcd-backup-restore.md](02-etcd-backup-restore.md)
+- [ ] Admission controllers:
+  [03-admission-controllers.md](03-admission-controllers.md)

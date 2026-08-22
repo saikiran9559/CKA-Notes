@@ -106,6 +106,24 @@ k logs <pod-name> [-c <container-name>] [--previous] # app-level story
 `describe` for "why is it broken", `get -o yaml` for "what exactly is
 configured", logs for "what did the app do".
 
+## Output formatting (free points, fiddly syntax)
+
+"List all X with their Y, save to a file" questions want
+custom-columns (a table, headers yours to name, one row per object);
+jsonpath is for extracting single values. Paths start with a dot at
+the object root, NO `$`:
+
+```sh
+k get po -o custom-columns="NAME:.metadata.name,PRIORITY:.spec.priorityClassName"
+k get po -o custom-columns="NAME:.metadata.name,IMAGE:.spec.containers[0].image" > <file>
+k get no -o jsonpath='{.items[*].status.nodeInfo.osImage}'
+k get po --sort-by=.metadata.creationTimestamp
+```
+
+Modifiers that pair with these: `--no-headers` (when the answer file
+must not contain the header row), `-A`, and `--sort-by=<path>`.
+Copy column headers verbatim from the question when it dictates them.
+
 ## Shortnames: type less
 
 Always use shortnames; over 15-20 tasks they buy real minutes.

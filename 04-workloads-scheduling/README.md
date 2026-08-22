@@ -21,9 +21,15 @@ checklist below links to a topic's notes once they exist.
   [08-node-selectors-and-affinity.md](08-node-selectors-and-affinity.md)
 - [ ] Affinity vs taints, and the dedicated-node recipe:
   [09-affinity-vs-taints.md](09-affinity-vs-taints.md)
+- [ ] Commands and args, ENTRYPOINT/CMD mapping:
+  [12-commands-and-args.md](12-commands-and-args.md)
+- [ ] Init containers and native sidecars:
+  [13-init-and-sidecar-containers.md](13-init-and-sidecar-containers.md)
+- [ ] Probes and self-healing:
+  [14-probes.md](14-probes.md)
+- [ ] Workload autoscaling, HPA/VPA/in-place resize:
+  [15-autoscaling.md](15-autoscaling.md)
 - [ ] ConfigMaps and Secrets in workloads
-- [ ] Workload autoscaling (HPA)
-- [ ] Self-healing primitives: probes, restart policies
 - [ ] Pod admission: requests/limits
 - [ ] Priority classes and preemption:
   [10-priority-classes.md](10-priority-classes.md)

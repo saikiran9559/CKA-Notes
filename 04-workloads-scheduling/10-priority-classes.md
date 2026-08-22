@@ -46,10 +46,17 @@ No priorityClassName means priority 0, unless some class is
   `system-cluster-critical` (2000000000) and `system-node-critical`
   (2000001000), why kube-system pods never lose an eviction fight.
 
-## Preemption semantics
+## Preemption semantics: the two preemptionPolicy values
 
-When a high-priority pod is Pending and no node fits, the scheduler
-EVICTS lower-priority pods to make room (their describe shows
-`Preempted`). `preemptionPolicy: Never` makes the pod wait in the
-scheduling queue ahead of lower priorities WITHOUT evicting anyone,
-the "important but polite" option, common quiz distinction.
+- `PreemptLowerPriority` (the default): preempt means EVICT. When a
+  pod with this policy is Pending and no node has room, the scheduler
+  kills lower-priority pods on a node to free resources for it; the
+  victims' describe shows `Preempted`. High priority here is a
+  weapon: it takes running workloads down to get scheduled.
+- `Never`: the pod's priority only affects its position in the
+  scheduling QUEUE; it goes ahead of lower-priority Pending pods but
+  never evicts anything running. It waits until room appears
+  naturally, the "important but polite" option.
+
+Quiz distinction: both values give the pod queue priority; only
+`PreemptLowerPriority` also grants the right to evict.

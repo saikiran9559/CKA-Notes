@@ -64,9 +64,6 @@ from the workload's labels automatically. Other defaults when
 omitted: `--type` is ClusterIP, `--target-port` equals `--port`. In
 `create deploy`, omitted `--replicas` means 1.
 
-```sh
-```
-
 ## Discovery instead of docs
 
 ```sh

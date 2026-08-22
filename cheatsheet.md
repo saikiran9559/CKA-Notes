@@ -106,6 +106,20 @@ k logs <pod-name> [-c <container-name>] [--previous] # app-level story
 `describe` for "why is it broken", `get -o yaml` for "what exactly is
 configured", logs for "what did the app do".
 
+Resource usage (needs metrics-server; if `k top` errors with
+`Metrics API not available`, metrics-server is missing or broken):
+
+```sh
+k top po --sort-by=cpu            # "find the hungriest pod" tasks
+k top po --sort-by=memory -A
+k top po <pod-name> --containers  # per-container breakdown
+k top no                          # node-level usage
+```
+
+More logs flags that answer whole questions: `--tail=<n>`,
+`-l <key>=<value>` (logs across a workload's pods),
+`--all-containers` (multi-container pod without naming each).
+
 ## Output formatting (free points, fiddly syntax)
 
 "List all X with their Y, save to a file" questions want

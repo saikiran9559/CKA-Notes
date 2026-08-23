@@ -12,8 +12,10 @@ one-line memory hook, plus the create-a-deployment flow end to end.
 - [ ] Prepare underlying infrastructure to install a Kubernetes
   cluster (swap off, kernel modules, container runtime)
 - [ ] Create and manage clusters with kubeadm (init, join tokens)
-- [ ] Manage the lifecycle of clusters (kubeadm upgrade, drain and
-  uncordon)
+- [ ] Node maintenance, drain/cordon/uncordon:
+  [04-node-maintenance.md](04-node-maintenance.md)
+- [ ] Cluster upgrade with kubeadm:
+  [05-cluster-upgrade-kubeadm.md](05-cluster-upgrade-kubeadm.md)
 - [ ] Implement and configure a highly-available control plane
 - [ ] Use Helm and Kustomize to install cluster components
 - [ ] Understand extension interfaces (CNI, CSI, CRI)

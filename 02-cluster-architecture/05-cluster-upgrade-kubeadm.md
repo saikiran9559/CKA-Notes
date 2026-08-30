@@ -35,10 +35,22 @@ Change only the version in the URL, so the line reads:
 deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.34/deb/ /
 ```
 
-Then list what is now available and note the exact patch version:
+If the file (or the signing key) does NOT exist yet, set the repo up
+from scratch (from the pkgs.k8s.io announcement, which lives under
+kubernetes.io/blog, allowed in the exam; v1.34 substituted for the
+target minor in BOTH commands):
 
 ```sh
-sudo apt update
+sudo mkdir -p /etc/apt/keyrings   # only on older Debian/Ubuntu
+curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.34/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.34/deb/ /" | sudo tee /etc/apt/sources.list.d/kubernetes.list
+```
+
+Either way, then list what is available and note the exact patch
+version:
+
+```sh
+sudo apt-get update
 sudo apt-cache madison kubeadm
 ```
 

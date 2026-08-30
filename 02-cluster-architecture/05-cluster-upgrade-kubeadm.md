@@ -20,7 +20,22 @@ standing in for whatever version the question names.
 - If allowed, snapshot etcd first
   ([02-etcd-backup-restore.md](02-etcd-backup-restore.md)).
 
-## Step 0: point apt at the new minor's repo (the step people miss)
+## Which terminal runs what
+
+Two places, keep them straight:
+
+- ON THE NODE being upgraded (`ssh <node-name>` from the student
+  terminal first): everything that touches packages or services,
+  steps 0, 1, 2, and 4. This applies to control plane nodes too, ssh
+  into them just like workers.
+- FROM THE STUDENT TERMINAL (where kubectl talks to the cluster):
+  steps 3 and 5 (drain/uncordon) and the final verify. `exit` the ssh
+  session before running them.
+
+The rhythm per node: drain (student) -> ssh in -> upgrade (node) ->
+exit -> uncordon (student).
+
+## Step 0 (on the node): point apt at the new minor's repo (the step people miss)
 
 The package repo is PER MINOR version; without this, apt cannot see
 the new packages at all:
@@ -54,7 +69,7 @@ sudo apt-get update
 sudo apt-cache madison kubeadm
 ```
 
-## Step 1: upgrade kubeadm (first control plane node)
+## Step 1 (on the node): upgrade kubeadm (first control plane node)
 
 ```sh
 sudo apt-mark unhold kubeadm && \
@@ -66,7 +81,7 @@ sudo apt-mark hold kubeadm
 apt-cache madison. The unhold/hold wrapper exists because the
 packages are version-pinned on kubeadm clusters.)
 
-## Step 2: plan and apply (first control plane node only)
+## Step 2 (on the node): plan and apply (first control plane node only)
 
 ```sh
 kubeadm version                      # confirm kubeadm is new
@@ -78,7 +93,7 @@ This upgrades the apiserver/controller-manager/scheduler/etcd static
 pods. Node still shows the OLD version in `k get no`, that is
 expected.
 
-## Step 3: drain the node
+## Step 3 (from the student terminal): drain the node
 
 ```sh
 kubectl drain <node-name> --ignore-daemonsets
@@ -87,7 +102,7 @@ kubectl drain <node-name> --ignore-daemonsets
 (Run from wherever kubectl works; add the other drain flags only if
 it refuses, see [04-node-maintenance.md](04-node-maintenance.md).)
 
-## Step 4: upgrade kubelet and kubectl
+## Step 4 (on the node): upgrade kubelet and kubectl
 
 ```sh
 sudo apt-mark unhold kubelet kubectl && \
@@ -98,7 +113,7 @@ sudo systemctl daemon-reload
 sudo systemctl restart kubelet
 ```
 
-## Step 5: uncordon
+## Step 5 (from the student terminal): uncordon
 
 ```sh
 kubectl uncordon <node-name>
@@ -112,10 +127,10 @@ Repeat steps 0-5 on each node with ONE substitution in step 2:
 sudo kubeadm upgrade node    # instead of "upgrade apply"; no plan needed
 ```
 
-That single command difference (apply vs node) is the trap. Workers
-usually need `ssh <node-name>` first for the apt/kubeadm/systemctl
-parts, while drain/uncordon run from the control plane; `exit` back
-before verifying.
+That single command difference (apply vs node) is the trap. The
+terminal rhythm is the same as above: drain from the student
+terminal, ssh in for the package/kubeadm/kubelet steps, exit,
+uncordon.
 
 ## Verify
 

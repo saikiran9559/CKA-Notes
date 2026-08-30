@@ -133,7 +133,31 @@ More logs flags that answer whole questions: `--tail=<n>`,
 `-l <key>=<value>` (logs across a workload's pods),
 `--all-containers` (multi-container pod without naming each).
 
-## Output formatting (free points, fiddly syntax)
+## Output filtering and formatting (free points, fiddly syntax)
+
+Two halves of the same question type: filtering picks WHICH objects
+(rows), formatting picks WHICH fields (columns).
+
+### Filter rows
+
+```sh
+k get po -l <key>=<value>                            # by label
+k get po --field-selector status.phase=Pending       # by object field
+k get po -A --field-selector spec.nodeName=<node-name>   # all pods on a node
+k get events --field-selector type=Warning           # only warning events
+k get po -A --no-headers | grep -v Running           # text-match fallback
+k get po -l <key>=<value> --no-headers | wc -l       # count questions
+k get po -o jsonpath='{.items[?(@.spec.nodeName=="<node-name>")].metadata.name}'
+```
+
+Field selectors AND together with commas
+(`status.phase=Running,spec.nodeName=<node-name>`); supported fields
+are few (`status.phase`, `metadata.name`, `metadata.namespace`,
+`spec.nodeName`, `type` on events); for anything else, grep or the
+jsonpath `?(@...)` filter. Selector syntax details:
+04-workloads-scheduling/01-labels-and-selectors.md.
+
+### Format columns
 
 "List all X with their Y, save to a file" questions want
 custom-columns (a table, headers yours to name, one row per object);
@@ -147,8 +171,8 @@ k get no -o jsonpath='{.items[*].status.nodeInfo.osImage}'
 k get po --sort-by=.metadata.creationTimestamp
 ```
 
-Modifiers that pair with these: `--no-headers` (when the answer file
-must not contain the header row), `-A`, and `--sort-by=<path>`.
+Modifiers that pair with both halves: `--no-headers` (when the answer
+file must not contain the header row), `-A`, and `--sort-by=<path>`.
 Copy column headers verbatim from the question when it dictates them.
 
 ## Shortnames: type less

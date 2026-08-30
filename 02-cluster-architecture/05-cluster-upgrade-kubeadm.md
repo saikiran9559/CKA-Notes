@@ -38,16 +38,10 @@ exit -> uncordon (student).
 ## Step 0 (on the node): point apt at the new minor's repo (the step people miss)
 
 The package repo is PER MINOR version; without this, apt cannot see
-the new packages at all:
-
-```sh
-nano /etc/apt/sources.list.d/kubernetes.list
-```
-
-Change only the version in the URL, so the line reads:
+the new packages at all . Change only the version in the URL, so the line reads:
 
 ```
-deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.34/deb/ /
+echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.28/deb/ /" | sudo tee /etc/apt/sources.list.d/kubernetes.list
 ```
 
 If the file (or the signing key) does NOT exist yet, set the repo up
@@ -56,9 +50,7 @@ kubernetes.io/blog, allowed in the exam; v1.34 substituted for the
 target minor in BOTH commands):
 
 ```sh
-sudo mkdir -p /etc/apt/keyrings   # only on older Debian/Ubuntu
-curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.34/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
-echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.34/deb/ /" | sudo tee /etc/apt/sources.list.d/kubernetes.list
+curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.28/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
 ```
 
 Either way, then list what is available and note the exact patch

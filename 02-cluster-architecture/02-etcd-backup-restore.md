@@ -32,6 +32,29 @@ etcdutl snapshot restore /backup/etcd.db \
   --data-dir /var/lib/etcd-restored
 ```
 
+The docs-faithful order (from the "Restoring an etcd cluster"
+section of the operating-etcd page): STOP all API servers, restore,
+restart the API servers, and also restart kube-scheduler,
+kube-controller-manager, and kubelet so nothing runs on stale data.
+On a kubeadm cluster the apiserver is a static pod, so "stop" means
+moving its manifest out of the watched folder:
+
+```sh
+mv /etc/kubernetes/manifests/kube-apiserver.yaml /tmp/   # apiserver stops
+# ... run the etcdutl restore, edit etcd.yaml (below) ...
+mv /tmp/kube-apiserver.yaml /etc/kubernetes/manifests/   # apiserver starts
+systemctl restart kubelet                                # restarts components cleanly
+```
+
+No `systemctl daemon-reload` here: nothing systemd-side changed.
+That command belongs to the OTHER variant, etcd running as a systemd
+service (external etcd): there you `systemctl stop etcd` plus stop
+the apiserver, restore, edit the unit/config to the new data dir,
+then `systemctl daemon-reload && systemctl restart etcd` because a
+unit file changed. Labs on kubeadm clusters often accept the short
+flow (restore + edit etcd.yaml, no explicit stop); do the full
+sequence when the question stresses correctness.
+
 Then point etcd at the new data dir by editing
 `/etc/kubernetes/manifests/etcd.yaml`. This is the part that costs
 people points, so here is the relevant slice of a real kubeadm

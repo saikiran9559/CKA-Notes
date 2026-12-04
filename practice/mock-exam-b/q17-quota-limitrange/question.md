@@ -1,6 +1,7 @@
 # Q17: Pods silently not created: ResourceQuota and LimitRange
 
 **Domain:** Troubleshooting / Workloads | **Weight:** 5% | **Time:** ~10 min
+**Quick Reference:** [Resource Quotas](https://kubernetes.io/docs/concepts/policy/resource-quotas/) | [Limit Ranges](https://kubernetes.io/docs/concepts/policy/limit-range/)
 
 ## Setup
 

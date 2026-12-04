@@ -1,6 +1,7 @@
 # Q13: Wire up a private registry
 
 **Domain:** Workloads / Cluster Architecture | **Weight:** 5% | **Time:** ~8 min
+**Quick Reference:** [Pull an Image from a Private Registry](https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/) | [Add ImagePullSecrets to a service account](https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/#add-imagepullsecrets-to-a-service-account)
 
 ## Setup
 

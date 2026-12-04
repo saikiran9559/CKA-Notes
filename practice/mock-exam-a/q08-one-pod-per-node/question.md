@@ -1,6 +1,7 @@
 # Q8: Deployment with max one Pod per node
 
 **Domain:** Workloads & Scheduling | **Weight:** 6% | **Time:** ~10 min
+**Quick Reference:** [Assigning Pods to Nodes (Affinity)](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/) | [Pod Topology Spread Constraints](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/)
 **Playground:** 2-node REQUIRED
 
 ## Setup

@@ -1,6 +1,7 @@
 # Q4: PV, PVC and a Deployment that mounts it
 
 **Domain:** Storage | **Weight:** 5% | **Time:** ~8 min
+**Quick Reference:** [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) | [Configure a Pod to Use a PersistentVolume](https://kubernetes.io/docs/tutorials/configuration/configure-persistent-volume-storage/)
 
 ## Setup
 

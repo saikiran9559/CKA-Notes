@@ -1,6 +1,7 @@
 # Q8: CRDs and custom resources
 
 **Domain:** Cluster Architecture | **Weight:** 6% | **Time:** ~10 min
+**Quick Reference:** [Custom Resources](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/) | [Extend the API with CustomResourceDefinitions](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/)
 
 ## Setup
 

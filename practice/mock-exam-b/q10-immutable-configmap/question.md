@@ -1,6 +1,7 @@
 # Q10: The ConfigMap that cannot be edited
 
 **Domain:** Workloads & Scheduling | **Weight:** 5% | **Time:** ~8 min
+**Quick Reference:** [ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/) | [Configure a Pod to Use a ConfigMap](https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/)
 
 ## Setup
 

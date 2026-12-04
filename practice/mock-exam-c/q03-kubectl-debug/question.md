@@ -1,6 +1,7 @@
 # Q3: No shell, no exec: debug with an ephemeral container
 
 **Domain:** Troubleshooting | **Weight:** 6% | **Time:** ~10 min
+**Quick Reference:** [Ephemeral Containers](https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/) | [Debugging with an ephemeral debug container](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/#ephemeral-container)
 
 ## Setup
 

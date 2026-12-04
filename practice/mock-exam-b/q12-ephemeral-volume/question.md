@@ -1,6 +1,7 @@
 # Q12: Generic ephemeral volume for a scratch workload
 
 **Domain:** Storage | **Weight:** 5% | **Time:** ~8 min
+**Quick Reference:** [Ephemeral Volumes](https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/)
 
 ## Setup
 

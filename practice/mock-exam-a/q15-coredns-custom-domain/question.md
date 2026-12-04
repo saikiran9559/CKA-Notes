@@ -1,6 +1,7 @@
 # Q15: CoreDNS custom domain
 
 **Domain:** Services & Networking | **Weight:** 6% | **Time:** ~12 min
+**Quick Reference:** [Customizing DNS Service](https://kubernetes.io/docs/tasks/administer-cluster/dns-custom-nameservers/) | [CoreDNS rewrite plugin](https://coredns.io/plugins/rewrite/)
 
 ## Setup
 

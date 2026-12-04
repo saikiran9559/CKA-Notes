@@ -1,6 +1,7 @@
 # Q6: Blue-green cutover by Service selector
 
 **Domain:** Workloads / Services & Networking | **Weight:** 6% | **Time:** ~10 min
+**Quick Reference:** [Service](https://kubernetes.io/docs/concepts/services-networking/service/) | [Labels and Selectors](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/)
 
 ## Setup
 

@@ -1,6 +1,7 @@
 # Q9: NetworkPolicy after a security incident
 
 **Domain:** Services & Networking | **Weight:** 7% | **Time:** ~12 min
+**Quick Reference:** [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
 
 ## Setup
 

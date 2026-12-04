@@ -1,6 +1,7 @@
 # Q7: Helm release lifecycle: install, upgrade, rollback
 
 **Domain:** Cluster Architecture | **Weight:** 7% | **Time:** ~12 min
+**Quick Reference:** [Using Helm](https://helm.sh/docs/intro/using_helm/) | [helm rollback](https://helm.sh/docs/helm/helm_rollback/)
 
 ## Setup
 

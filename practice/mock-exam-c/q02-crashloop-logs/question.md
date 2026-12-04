@@ -1,6 +1,7 @@
 # Q2: CrashLoopBackOff forensics
 
 **Domain:** Troubleshooting | **Weight:** 7% | **Time:** ~10 min
+**Quick Reference:** [Debug Running Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/) | [Determine the Reason for Pod Failure](https://kubernetes.io/docs/tasks/debug/debug-application/determine-reason-pod-failure/)
 
 ## Setup
 

@@ -1,6 +1,7 @@
 # Q9: Default-deny ingress, then open a corridor between namespaces
 
 **Domain:** Services & Networking | **Weight:** 7% | **Time:** ~12 min
+**Quick Reference:** [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/) | [Default deny all ingress traffic](https://kubernetes.io/docs/concepts/services-networking/network-policies/#default-deny-all-ingress-traffic)
 
 ## Setup
 

@@ -1,6 +1,7 @@
 # Q10: What kube-proxy actually programs
 
 **Domain:** Services & Networking | **Weight:** 5% | **Time:** ~8 min
+**Quick Reference:** [kube-proxy](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-proxy/) | [Virtual IPs and Service Proxies](https://kubernetes.io/docs/reference/networking/virtual-ips/)
 
 ## Setup
 

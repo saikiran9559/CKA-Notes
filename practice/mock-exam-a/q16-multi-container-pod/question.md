@@ -1,6 +1,7 @@
 # Q16: Multi-container Pod with a shared volume
 
 **Domain:** Workloads & Scheduling | **Weight:** 5% | **Time:** ~10 min
+**Quick Reference:** [Pods](https://kubernetes.io/docs/concepts/workloads/pods/) | [Expose Pod Information to Containers](https://kubernetes.io/docs/tasks/inject-data-application/environment-variable-expose-pod-information/) | [Volumes (emptyDir)](https://kubernetes.io/docs/concepts/storage/volumes/#emptydir)
 
 ## Setup
 

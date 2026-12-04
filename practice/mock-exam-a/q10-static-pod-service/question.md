@@ -1,6 +1,7 @@
 # Q10: Static Pod plus NodePort Service
 
 **Domain:** Cluster Architecture | **Weight:** 5% | **Time:** ~8 min
+**Quick Reference:** [Create Static Pods](https://kubernetes.io/docs/tasks/configure-pod-container/static-pod/) | [Service](https://kubernetes.io/docs/concepts/services-networking/service/)
 
 ## Setup
 

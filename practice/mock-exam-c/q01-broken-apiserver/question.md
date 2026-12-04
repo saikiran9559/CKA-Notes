@@ -1,6 +1,7 @@
 # Q1: kubectl is dead: fix the kube-apiserver
 
 **Domain:** Troubleshooting | **Weight:** 8% | **Time:** ~15 min
+**Quick Reference:** [Troubleshooting Clusters](https://kubernetes.io/docs/tasks/debug/debug-cluster/) | [kube-apiserver](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/) | [Debugging Kubernetes Nodes With crictl](https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/)
 
 ## Setup
 

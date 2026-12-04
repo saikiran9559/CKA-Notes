@@ -1,6 +1,7 @@
 # Q15: Event forensics with kubectl and crictl
 
 **Domain:** Troubleshooting | **Weight:** 6% | **Time:** ~10 min
+**Quick Reference:** [Debugging Kubernetes Nodes With crictl](https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/) | [kubectl Quick Reference](https://kubernetes.io/docs/reference/kubectl/quick-reference/)
 **Playground:** 2-node REQUIRED
 
 ## Setup

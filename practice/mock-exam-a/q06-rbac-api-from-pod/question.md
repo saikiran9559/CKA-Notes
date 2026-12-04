@@ -1,6 +1,7 @@
 # Q6: RBAC for a ServiceAccount, then query the API from inside a Pod
 
 **Domain:** Cluster Architecture | **Weight:** 7% | **Time:** ~12 min
+**Quick Reference:** [Using RBAC Authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/) | [Accessing the API from a Pod](https://kubernetes.io/docs/tasks/run-application/access-api-from-pod/)
 
 ## Setup
 

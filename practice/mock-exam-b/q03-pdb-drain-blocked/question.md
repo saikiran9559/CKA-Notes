@@ -1,6 +1,7 @@
 # Q3: Node maintenance blocked, drain keeps failing
 
 **Domain:** Troubleshooting | **Weight:** 7% | **Time:** ~12 min
+**Quick Reference:** [Specifying a Disruption Budget](https://kubernetes.io/docs/tasks/run-application/configure-pdb/) | [Safely Drain a Node](https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/)
 **Playground:** 2-node REQUIRED
 
 ## Setup

@@ -1,6 +1,7 @@
 # Q13: etcd snapshot and restore
 
 **Domain:** Troubleshooting / Cluster Architecture | **Weight:** 8% | **Time:** ~15 min
+**Quick Reference:** [Operating etcd clusters for Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/)
 
 ⚠️ Restoring etcd rolls the WHOLE cluster state back. Do this question
 LAST in its session, or on a fresh playground.

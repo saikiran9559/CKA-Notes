@@ -1,6 +1,7 @@
 # Q16: Service without endpoints, plus an ExternalName bridge
 
 **Domain:** Services & Networking / Troubleshooting | **Weight:** 5% | **Time:** ~10 min
+**Quick Reference:** [Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/) | [Service (ExternalName)](https://kubernetes.io/docs/concepts/services-networking/service/#externalname)
 
 ## Setup
 

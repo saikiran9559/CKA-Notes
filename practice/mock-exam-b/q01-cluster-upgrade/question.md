@@ -1,6 +1,7 @@
 # Q1: Upgrade the cluster with kubeadm
 
 **Domain:** Cluster Architecture / Troubleshooting | **Weight:** 8% | **Time:** ~20 min
+**Quick Reference:** [Upgrading kubeadm clusters](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/) | [Upgrading Linux nodes](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/upgrading-linux-nodes/)
 **Playground:** 2-node REQUIRED
 
 ## Setup

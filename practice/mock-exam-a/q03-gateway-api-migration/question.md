@@ -1,6 +1,7 @@
 # Q3: Migrate an Ingress to Gateway API
 
 **Domain:** Services & Networking | **Weight:** 6% | **Time:** ~10 min
+**Quick Reference:** [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/) | [HTTP Routing Guide](https://gateway-api.sigs.k8s.io/guides/http-routing/) | [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/)
 
 ## Setup
 

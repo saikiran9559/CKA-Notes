@@ -13,6 +13,9 @@ node01, Cilium CNI). Run as root on the controlplane.
 - Time budget: **120 minutes**, passing score **66%**.
 - Allowed: kubernetes.io, helm.sh, gateway-api.sigs.k8s.io docs.
   Not allowed: your notes, solution.sh, Google.
+- Each question carries a **Quick Reference** line linking the
+  official docs pages, mirroring the real exam UI; using them is
+  part of the training.
 - Never peek at `lab.sh verify` or `solution.sh` before your attempt.
 
 ## Sessions

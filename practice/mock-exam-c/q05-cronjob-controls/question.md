@@ -1,6 +1,7 @@
 # Q5: CronJob with operational guardrails
 
 **Domain:** Workloads & Scheduling | **Weight:** 6% | **Time:** ~10 min
+**Quick Reference:** [CronJob](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/) | [Running Automated Tasks with a CronJob](https://kubernetes.io/docs/tasks/job/automated-tasks-with-cron-jobs/)
 
 ## Setup
 

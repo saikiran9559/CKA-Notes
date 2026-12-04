@@ -1,6 +1,7 @@
 # Q15: Reconfigure the kubelet: maxPods on node01
 
 **Domain:** Cluster Architecture | **Weight:** 6% | **Time:** ~10 min
+**Quick Reference:** [Set Kubelet Parameters Via A Configuration File](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/) | [KubeletConfiguration reference](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/)
 **Playground:** 2-node REQUIRED
 
 ## Setup

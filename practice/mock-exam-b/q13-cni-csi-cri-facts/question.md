@@ -1,6 +1,7 @@
 # Q13: Extension interfaces: CNI, CSI, CRI facts
 
 **Domain:** Cluster Architecture | **Weight:** 5% | **Time:** ~8 min
+**Quick Reference:** [Container Runtime Interface (CRI)](https://kubernetes.io/docs/concepts/architecture/cri/) | [Network Plugins](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/) | [Storage (CSI volumes)](https://kubernetes.io/docs/concepts/storage/volumes/#csi)
 
 ## Setup
 

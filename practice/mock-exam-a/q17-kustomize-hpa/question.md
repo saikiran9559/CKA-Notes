@@ -1,6 +1,7 @@
 # Q17: Kustomize, replace a ConfigMap scaler with an HPA
 
 **Domain:** Workloads & Scheduling / Architecture | **Weight:** 8% | **Time:** ~15 min
+**Quick Reference:** [Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/) | [HorizontalPodAutoscaler Walkthrough](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/)
 
 ## Setup
 

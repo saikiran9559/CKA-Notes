@@ -1,6 +1,7 @@
 # Q4: Dedicate node01 to the analytics team
 
 **Domain:** Workloads & Scheduling | **Weight:** 6% | **Time:** ~10 min
+**Quick Reference:** [Taints and Tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/) | [Assign Pods to Nodes](https://kubernetes.io/docs/tasks/configure-pod-container/assign-pods-nodes/)
 **Playground:** 2-node REQUIRED
 
 ## Setup

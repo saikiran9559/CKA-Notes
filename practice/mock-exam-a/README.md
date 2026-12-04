@@ -11,6 +11,9 @@ node01, Cilium CNI). Run everything as root on the controlplane.
 - Passing score: **66%** (weights below, like the real exam).
 - Allowed: kubernetes.io docs, helm docs, etcd docs. Not allowed:
   your notes, the solution.sh files, Google.
+- Each question carries a **Quick Reference** line linking the
+  official docs pages, mirroring the real exam UI; using them is
+  part of the training.
 - Never peek at `lab.sh verify` or `solution.sh` before your attempt.
 
 ## Sessions

@@ -1,6 +1,7 @@
 # Q11: A Pod with hand-built DNS
 
 **Domain:** Services & Networking | **Weight:** 5% | **Time:** ~8 min
+**Quick Reference:** [DNS for Services and Pods (Pod DNS config)](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/#pod-dns-config)
 
 ## Setup
 

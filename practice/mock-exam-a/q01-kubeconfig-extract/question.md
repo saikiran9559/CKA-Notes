@@ -1,6 +1,7 @@
 # Q1: Extract information from a kubeconfig
 
 **Domain:** Cluster Architecture | **Weight:** 4% | **Time:** ~6 min
+**Quick Reference:** [Organizing Cluster Access Using kubeconfig Files](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/) | [Configure Access to Multiple Clusters](https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/)
 
 ## Setup
 

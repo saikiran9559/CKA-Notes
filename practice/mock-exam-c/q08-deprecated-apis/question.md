@@ -1,6 +1,7 @@
 # Q8: The manifest from 2018
 
 **Domain:** Troubleshooting / Workloads | **Weight:** 5% | **Time:** ~8 min
+**Quick Reference:** [Deprecated API Migration Guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/) | [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
 
 ## Setup
 

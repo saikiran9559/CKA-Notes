@@ -1,6 +1,7 @@
 # Q5: Canary release with HTTPRoute weights
 
 **Domain:** Services & Networking | **Weight:** 6% | **Time:** ~10 min
+**Quick Reference:** [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/) | [Traffic Splitting Guide](https://gateway-api.sigs.k8s.io/guides/traffic-splitting/)
 
 ## Setup
 

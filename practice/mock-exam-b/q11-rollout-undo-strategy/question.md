@@ -1,6 +1,7 @@
 # Q11: Broken rollout: inspect, undo, harden
 
 **Domain:** Workloads / Troubleshooting | **Weight:** 6% | **Time:** ~10 min
+**Quick Reference:** [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) | [Rolling Back a Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-back-a-deployment)
 
 ## Setup
 

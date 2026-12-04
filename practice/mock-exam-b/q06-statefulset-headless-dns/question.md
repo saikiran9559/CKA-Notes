@@ -1,6 +1,7 @@
 # Q6: StatefulSet Pods have no DNS identity
 
 **Domain:** Workloads / Services & Networking | **Weight:** 6% | **Time:** ~10 min
+**Quick Reference:** [StatefulSets](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/) | [Headless Services](https://kubernetes.io/docs/concepts/services-networking/service/#headless-services) | [DNS for Services and Pods](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/)
 
 ## Setup
 

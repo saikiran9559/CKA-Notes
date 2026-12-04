@@ -1,6 +1,7 @@
 # Q9: PriorityClass for a critical workload
 
 **Domain:** Workloads & Scheduling | **Weight:** 5% | **Time:** ~8 min
+**Quick Reference:** [Pod Priority and Preemption](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/)
 
 ## Setup
 

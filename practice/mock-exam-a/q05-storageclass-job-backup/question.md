@@ -1,6 +1,7 @@
 # Q5: StorageClass and a Job with a dynamically provisioned PVC
 
 **Domain:** Storage | **Weight:** 6% | **Time:** ~12 min
+**Quick Reference:** [Storage Classes](https://kubernetes.io/docs/concepts/storage/storage-classes/) | [Dynamic Volume Provisioning](https://kubernetes.io/docs/concepts/storage/dynamic-provisioning/) | [Jobs](https://kubernetes.io/docs/concepts/workloads/controllers/job/)
 
 ## Setup
 

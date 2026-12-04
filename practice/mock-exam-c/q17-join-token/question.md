@@ -1,6 +1,7 @@
 # Q17: Prepare a join command for a new worker
 
 **Domain:** Cluster Architecture | **Weight:** 4% | **Time:** ~6 min
+**Quick Reference:** [kubeadm join](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-join/) | [kubeadm token](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-token/)
 
 ## Setup
 

@@ -1,6 +1,7 @@
 # Q12: Node NotReady, fix the kubelet
 
 **Domain:** Troubleshooting | **Weight:** 8% | **Time:** ~12 min
+**Quick Reference:** [Troubleshooting Clusters](https://kubernetes.io/docs/tasks/debug/debug-cluster/) | [kubelet](https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet/)
 **Playground:** 2-node REQUIRED
 
 ## Setup

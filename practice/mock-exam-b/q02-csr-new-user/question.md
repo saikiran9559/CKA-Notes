@@ -1,6 +1,7 @@
 # Q2: Onboard a new user with a client certificate (CSR flow)
 
 **Domain:** Cluster Architecture | **Weight:** 7% | **Time:** ~14 min
+**Quick Reference:** [Issue a Certificate for a Kubernetes API Client Using a CSR](https://kubernetes.io/docs/tasks/tls/certificate-issue-client-csr/) | [Certificate Signing Requests](https://kubernetes.io/docs/reference/access-authn-authz/certificate-signing-requests/) | [Using RBAC Authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)
 
 ## Setup
 

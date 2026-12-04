@@ -1,6 +1,7 @@
 # Q11: Kill the scheduler, schedule manually, revive it
 
 **Domain:** Troubleshooting | **Weight:** 6% | **Time:** ~12 min
+**Quick Reference:** [Kubernetes Scheduler](https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/) | [Create Static Pods](https://kubernetes.io/docs/tasks/configure-pod-container/static-pod/) | [Assign Pods to Nodes (nodeName)](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodename)
 **Playground:** 2-node REQUIRED
 
 ## Setup

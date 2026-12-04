@@ -1,6 +1,7 @@
 # Q2: Find the Pods first to be terminated
 
 **Domain:** Workloads & Scheduling | **Weight:** 4% | **Time:** ~6 min
+**Quick Reference:** [Pod Quality of Service Classes](https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/) | [Node-pressure Eviction](https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/)
 
 ## Setup
 

@@ -1,6 +1,7 @@
 # Q7: DaemonSet on ALL nodes, controlplane included
 
 **Domain:** Workloads & Scheduling | **Weight:** 5% | **Time:** ~8 min
+**Quick Reference:** [DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/) | [Taints and Tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/)
 **Playground:** 2-node recommended (works on 1-node, but the lesson shows on 2)
 
 ## Setup

@@ -1,6 +1,7 @@
 # Q14: Install metrics-server and read the numbers
 
 **Domain:** Cluster Architecture | **Weight:** 6% | **Time:** ~12 min
+**Quick Reference:** [Resource metrics pipeline](https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/) | [metrics-server (GitHub)](https://github.com/kubernetes-sigs/metrics-server)
 
 ## Setup
 

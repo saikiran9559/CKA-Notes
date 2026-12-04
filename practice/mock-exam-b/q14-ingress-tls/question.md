@@ -1,6 +1,7 @@
 # Q14: Ingress with TLS
 
 **Domain:** Services & Networking | **Weight:** 5% | **Time:** ~8 min
+**Quick Reference:** [Ingress (TLS)](https://kubernetes.io/docs/concepts/services-networking/ingress/#tls) | [Secrets (TLS Secrets)](https://kubernetes.io/docs/concepts/configuration/secret/#tls-secrets)
 
 ## Setup
 

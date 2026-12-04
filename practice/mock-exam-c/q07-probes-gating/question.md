@@ -1,6 +1,7 @@
 # Q7: Three probes gate a Service
 
 **Domain:** Workloads & Scheduling | **Weight:** 6% | **Time:** ~10 min
+**Quick Reference:** [Configure Liveness, Readiness and Startup Probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)
 
 ## Setup
 

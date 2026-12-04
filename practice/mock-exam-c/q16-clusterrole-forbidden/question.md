@@ -1,6 +1,7 @@
 # Q16: The operator that may not list nodes
 
 **Domain:** Cluster Architecture / Troubleshooting | **Weight:** 6% | **Time:** ~10 min
+**Quick Reference:** [Using RBAC Authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)
 
 ## Setup
 

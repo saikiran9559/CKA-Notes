@@ -1,6 +1,7 @@
 # Q4: Add a native sidecar to an existing Deployment
 
 **Domain:** Workloads & Scheduling | **Weight:** 6% | **Time:** ~10 min
+**Quick Reference:** [Sidecar Containers](https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/)
 
 ## Setup
 

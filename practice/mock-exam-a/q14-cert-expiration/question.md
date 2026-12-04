@@ -1,6 +1,7 @@
 # Q14: How long are the cluster certificates valid?
 
 **Domain:** Cluster Architecture | **Weight:** 4% | **Time:** ~6 min
+**Quick Reference:** [Certificate Management with kubeadm](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/)
 
 ## Setup
 

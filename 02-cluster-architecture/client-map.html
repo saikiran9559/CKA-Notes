@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kubernetes client map: who is a client of whom</title>
+<style>
+  :root {
+    --bg:#0f1420; --panel:#161d2e; --box:#1a2233; --edge:#2e3b55;
+    --text:#e8edf7; --dim:#8b97ad; --client:#9db9ff; --server:#f0a1b8;
+    --hub:#4f8ef7; --warn:#f0b350;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:15px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif;
+         display:flex; flex-direction:column; align-items:center; padding-bottom:40px; }
+  h1 { font-size:20px; font-weight:600; margin:18px 0 2px; }
+  .sub { color:var(--dim); font-size:13px; margin-bottom:14px; max-width:900px; text-align:center; padding:0 16px; }
+  .sub b { color:var(--client); }
+
+  #wrap { width:min(1150px,97vw); }
+
+  /* matrix */
+  #matrixcard { background:var(--panel); border:1.5px solid var(--edge); border-radius:12px; padding:16px 18px; }
+  #matrixcard h2, #detailcard h2 { font-size:15px; margin:0 0 10px; color:var(--dim);
+        text-transform:uppercase; letter-spacing:.1em; font-weight:700; }
+  table { border-collapse:collapse; width:100%; }
+  th, td { text-align:center; padding:6px 4px; font-size:12.5px; }
+  th { color:var(--dim); font-weight:600; }
+  th.rowh { text-align:right; padding-right:10px; white-space:nowrap; }
+  td.cell { border:1px solid #222c44; height:34px; cursor:default; }
+  td.cell.has { cursor:pointer; }
+  td.cell.has:hover { background:#202b45; }
+  td.cell.sel { background:#24304f; outline:2px solid var(--client); }
+  .pip { display:inline-block; width:12px; height:12px; border-radius:50%; background:var(--client); box-shadow:0 0 5px var(--client); }
+  .pip.loc { background:var(--warn); box-shadow:0 0 5px var(--warn); }
+  .axis { color:var(--dim); font-size:11.5px; }
+  .mnote { color:var(--dim); font-size:12.5px; margin-top:10px; }
+  .mnote .pipdemo { vertical-align:-1px; margin:0 3px; }
+
+  /* component picker */
+  #picker { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; }
+  #picker button {
+    background:var(--box); color:var(--text); border:1.5px solid var(--edge);
+    border-radius:9px; padding:7px 14px; font-size:13.5px; font-weight:600; cursor:pointer;
+  }
+  #picker button:hover { border-color:var(--hub); }
+  #picker button.on { background:var(--hub); border-color:var(--hub); color:#0b1020; }
+
+  /* detail */
+  #detailcard { background:var(--panel); border:1.5px solid var(--edge); border-radius:12px; padding:16px 18px; }
+  #rolewrap { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:800px){ #rolewrap { grid-template-columns:1fr; } }
+  .rolecol h3 { font-size:14px; margin:0 0 10px; }
+  .rolecol.client h3 { color:var(--client); }
+  .rolecol.server h3 { color:var(--server); }
+  .card { background:var(--box); border:1.5px solid var(--edge); border-radius:10px; padding:10px 14px; margin-bottom:10px; }
+  .card .who { font-weight:700; font-size:14px; }
+  .card .who .port { float:right; font-weight:600; font-size:12px; color:var(--warn); background:#241f14;
+                     border:1px solid #4a3f22; border-radius:6px; padding:1px 8px; }
+  .card .why { color:#c6d0e2; font-size:13.5px; margin-top:3px; }
+  .card .note { color:var(--dim); font-size:12.5px; margin-top:4px; }
+  .card .note b { color:var(--warn); font-weight:700; }
+  .empty { color:var(--dim); font-size:13.5px; font-style:italic; }
+  code { background:#0d1322; border:1px solid var(--edge); border-radius:5px; padding:1px 6px; font-size:12.5px; color:#a8c4ff; }
+</style>
+</head>
+<body>
+<h1>Who is a CLIENT of whom, and why</h1>
+<div class="sub">
+  Client = the side that opens the connection and asks. Pick a component to see both of its faces.
+  Watch for the twist: <b>the API server is not only etcd's client</b>; it also turns client toward the
+  kubelet (exec/logs), admission webhooks, and aggregated APIs like metrics-server.
+</div>
+
+<div id="wrap">
+  <div id="matrixcard">
+    <h2>The matrix: row calls column</h2>
+    <div id="matrix"></div>
+    <div class="mnote">
+      <span class="pip pipdemo"></span> network call &nbsp;&nbsp;
+      <span class="pip loc pipdemo"></span> local on the node (socket / syscall / probe), no network hop.
+      Click a dot for its story. Note etcd's empty row: etcd calls nobody (its only clients are the
+      API server, and peer etcd members in HA).
+    </div>
+  </div>
+
+  <div id="picker"></div>
+
+  <div id="detailcard">
+    <h2 id="dtitle"></h2>
+    <div id="rolewrap">
+      <div class="rolecol client">
+        <h3>Acts as CLIENT of... (it dials out)</h3>
+        <div id="clientlist"></div>
+      </div>
+      <div class="rolecol server">
+        <h3>Acts as SERVER for... (they dial it)</h3>
+        <div id="serverlist"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const COMPONENTS = [
+  "kubectl", "kube-apiserver", "etcd", "kube-scheduler", "controller-manager",
+  "kubelet", "container runtime", "kube-proxy", "CoreDNS", "metrics-server",
+  "webhooks", "app pods"
+];
+
+// from = CLIENT (opens the connection), to = SERVER
+// local:true = same-machine call, not a network hop between components
+const EDGES = [
+  {from:"kubectl", to:"kube-apiserver", port:"6443",
+   why:"Every kubectl command is an HTTPS request: get, apply, delete, logs, exec.",
+   note:"There is no other door. kubectl never talks to nodes or etcd directly."},
+
+  {from:"kube-scheduler", to:"kube-apiserver", port:"6443",
+   why:"Watches for pods with empty nodeName; writes the binding (nodeName) back.",
+   note:"Client ONLY. The scheduler never contacts kubelets or nodes."},
+
+  {from:"controller-manager", to:"kube-apiserver", port:"6443",
+   why:"Watches Deployments/RS/Nodes/...; creates and updates objects to reconcile desired state.",
+   note:"Client ONLY. All its power is API writes: it never touches a node."},
+
+  {from:"kubelet", to:"kube-apiserver", port:"6443",
+   why:"Watches pods bound to its node; reports PodStatus and node heartbeats (Lease).",
+   note:"Config: /etc/kubernetes/kubelet.conf. Wrong server/port here = node NotReady."},
+
+  {from:"kube-proxy", to:"kube-apiserver", port:"6443",
+   why:"Watches Services and EndpointSlices to know what rules to program.",
+   note:"Runs as a DaemonSet; uses its own kubeconfig in the kube-proxy ConfigMap."},
+
+  {from:"CoreDNS", to:"kube-apiserver", port:"6443",
+   why:"Watches Services and EndpointSlices to serve svc.cluster.local records.",
+   note:"The kubernetes plugin in the Corefile is this client."},
+
+  {from:"metrics-server", to:"kube-apiserver", port:"6443",
+   why:"Registers itself as an APIService; watches nodes/pods to know what to scrape.",
+   note:""},
+
+  // ---- the API server's CLIENT face ----
+  {from:"kube-apiserver", to:"etcd", port:"2379",
+   why:"Reads and writes ALL cluster state. etcd is a passive key-value server.",
+   note:"The ONLY etcd client in the cluster. Flags: --etcd-servers, --etcd-cafile..."},
+
+  {from:"kube-apiserver", to:"kubelet", port:"10250",
+   why:"kubectl exec / logs / attach / port-forward: the apiserver DIALS the kubelet and streams back to you.",
+   note:"<b>The exam star.</b> 'kubectl logs works but exec fails' or cert errors on 10250 point at THIS direction: apiserver as client of the kubelet."},
+
+  {from:"kube-apiserver", to:"webhooks", port:"443",
+   why:"Calls mutating/validating admission webhooks DURING each request's admission phase.",
+   note:"A dead webhook with failurePolicy: Fail blocks creates cluster-wide. The apiserver is the one timing out, as a client."},
+
+  {from:"kube-apiserver", to:"metrics-server", port:"443",
+   why:"kubectl top asks the apiserver for metrics.k8s.io; the apiserver PROXIES the call to the aggregated API.",
+   note:"metrics-server broken = 'Metrics API not available'. The hub is a client of an add-on here."},
+
+  // ---- node-local calls ----
+  {from:"kubelet", to:"container runtime", port:"CRI sock", local:true,
+   why:"Pull images, create sandboxes, start/stop containers, fetch container status.",
+   note:"unix:///run/containerd/containerd.sock. Works with the apiserver dead: crictl uses the same socket."},
+
+  {from:"kubelet", to:"app pods", port:"probe", local:true,
+   why:"Liveness/readiness/startup probes: HTTP GET, TCP connect, or exec INTO your container.",
+   note:"Your app's health endpoint has exactly one client: the local kubelet."},
+
+  {from:"kube-proxy", to:"app pods", port:"iptables", local:true,
+   why:"Not a network client: programs kernel iptables/IPVS DNAT rules, ClusterIP to pod IPs.",
+   note:"No proxy process sits in the data path; the kernel forwards."},
+
+  {from:"container runtime", to:"app pods", port:"exec", local:true,
+   why:"Actually creates and supervises the container processes.",
+   note:""},
+
+  {from:"metrics-server", to:"kubelet", port:"10250",
+   why:"Scrapes /metrics/resource from every kubelet to aggregate CPU/memory for kubectl top.",
+   note:"Second client of the kubelet besides the apiserver."},
+
+  {from:"app pods", to:"CoreDNS", port:"53",
+   why:"Every name lookup: pod resolv.conf points at the kube-dns ClusterIP.",
+   note:"Test: k exec <pod> -- nslookup <svc-name>."},
+
+  {from:"app pods", to:"kube-apiserver", port:"6443",
+   why:"Pods using a ServiceAccount (operators, controllers, CI runners) call the API with the mounted token.",
+   note:"This is what RBAC on ServiceAccounts protects; the kubernetes.default Service is this door."},
+
+  {from:"CoreDNS", to:"upstream DNS", port:"53", external:true,
+   why:"forward . /etc/resolv.conf: non-cluster names go to the node's resolver.",
+   note:"Broken upstream = external lookups fail, cluster.local still fine (the Q12 drill)."},
+
+  {from:"container runtime", to:"registry", port:"443", external:true,
+   why:"Pulls images from Docker Hub / private registries.",
+   note:"ImagePullBackOff lives on THIS edge: dead registry, bad tag, missing pull secret."}
+];
+
+// matrix includes only in-cluster components as columns; external targets listed in cards only
+const MATRIX_COLS = COMPONENTS;
+
+const matrixDiv = document.getElementById('matrix');
+function buildMatrix(selFrom, selTo) {
+  let h = '<table><tr><th class="rowh axis">CLIENT &#8595; calls SERVER &#8594;</th>';
+  MATRIX_COLS.forEach(c => h += `<th>${c.replace('kube-','k-').replace('controller-manager','ctrl-mgr').replace('container runtime','runtime')}</th>`);
+  h += '</tr>';
+  COMPONENTS.forEach(r => {
+    h += `<tr><th class="rowh">${r}</th>`;
+    MATRIX_COLS.forEach(c => {
+      const e = EDGES.find(e => e.from === r && e.to === c);
+      const sel = e && r === selFrom && c === selTo ? ' sel' : '';
+      h += e
+        ? `<td class="cell has${sel}" data-f="${r}" data-t="${c}" title="${r} -> ${c}: ${e.why.replace(/"/g,'&quot;')}"><span class="pip${e.local ? ' loc' : ''}"></span></td>`
+        : `<td class="cell"></td>`;
+    });
+    h += '</tr>';
+  });
+  h += '</table>';
+  matrixDiv.innerHTML = h;
+  matrixDiv.querySelectorAll('.cell.has').forEach(td => {
+    td.onclick = () => select(td.dataset.f, td.dataset.f, td.dataset.t);
+  });
+}
+
+const picker = document.getElementById('picker');
+COMPONENTS.forEach(c => {
+  const b = document.createElement('button');
+  b.textContent = c;
+  b.onclick = () => select(c);
+  picker.appendChild(b);
+});
+
+function cardHTML(e, dir) {
+  const other = dir === 'out' ? e.to : e.from;
+  return `<div class="card">
+    <div class="who">${other}<span class="port">${e.external ? 'external, ' : ''}${e.port}</span></div>
+    <div class="why">${e.why}</div>
+    ${e.note ? `<div class="note">${e.note}</div>` : ''}
+  </div>`;
+}
+
+function select(comp, hlFrom, hlTo) {
+  [...picker.children].forEach(b => b.classList.toggle('on', b.textContent === comp));
+  buildMatrix(hlFrom, hlTo);
+  document.getElementById('dtitle').textContent = comp;
+
+  const outs = EDGES.filter(e => e.from === comp);
+  const ins  = EDGES.filter(e => e.to === comp);
+
+  document.getElementById('clientlist').innerHTML = outs.length
+    ? outs.map(e => cardHTML(e, 'out')).join('')
+    : `<div class="empty">Calls nobody. ${comp === 'etcd'
+        ? 'etcd is a pure server: it answers the API server and (in HA) replicates to peer members on 2380, and that is all.'
+        : 'Pure server in this picture.'}</div>`;
+
+  document.getElementById('serverlist').innerHTML = ins.length
+    ? ins.map(e => cardHTML(e, 'in')).join('')
+    : `<div class="empty">Nobody dials it. ${comp === 'kubectl' ? 'kubectl is a pure client: your terminal, not a daemon.' : ''}</div>`;
+}
+
+select('kube-apiserver');
+</script>
+</body>
+</html>

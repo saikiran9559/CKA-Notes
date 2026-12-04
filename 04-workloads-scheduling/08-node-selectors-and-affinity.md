@@ -85,6 +85,11 @@ Exam phrasing "on nodes labeled A or B" therefore means either two
 nodeSelectorTerms, or one term with `operator: In, values: [A, B]`
 when it is the same key.
 
+Scheduling relative to OTHER PODS (co-locate with a cache, spread
+replicas) is podAffinity/podAntiAffinity, a different block with a
+different skeleton:
+[17-pod-affinity-antiaffinity.md](17-pod-affinity-antiaffinity.md).
+
 ## Affinity attracts, taints repel
 
 Affinity/nodeSelector pull a pod toward nodes but do nothing to keep

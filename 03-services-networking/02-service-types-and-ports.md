@@ -42,6 +42,21 @@ k expose deploy <deploy-name> --name=<svc-name> --port=<svc-port> \
 the selector as `app: <svc-name>` instead of copying the workload's
 labels, the silent-no-endpoints trap; prefer expose + edit.)
 
+## Proving a Service in iptables (killer.sh p2 style)
+
+kube-proxy turns every Service into iptables rules on EVERY node.
+Some tasks ask to confirm this and save the proof:
+
+```sh
+# run on each node (ssh in), one output file per the task's path
+iptables-save | grep p2-service > /course/p2/iptables.txt
+```
+
+Grep for the Service NAME, not the IP; the rules carry the
+`<namespace>/<svc-name>` string in their comments. If the task wants
+all nodes in one file, append with `>>` for the second and later
+nodes instead of `>`.
+
 ## When traffic dies at the Service
 
 `k describe svc <svc-name>`: `Endpoints: <none>` means selector

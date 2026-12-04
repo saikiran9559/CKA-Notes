@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kubernetes architecture: who talks to whom</title>
+<style>
+  :root {
+    --bg: #0f1420; --panel: #161d2e; --box: #1a2233; --edge: #2e3b55;
+    --text: #e8edf7; --dim: #8b97ad; --hub: #4f8ef7; --etcd: #f0b350;
+    --sched: #a07df0; --cm: #46c99a; --kubelet: #ef7a95; --cri: #5fc0ee;
+    --proxy: #e8d35f; --dns: #67d8c9; --req: #9db9ff; --evt: #5fe0a8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex; flex-direction: column; align-items: center; min-height: 100vh;
+  }
+  h1 { font-size: 20px; font-weight: 600; margin: 18px 0 2px; }
+  .sub { color: var(--dim); font-size: 13px; margin-bottom: 10px; }
+  #stage { width: min(1180px, 97vw); }
+  svg { width: 100%; height: auto; display: block; }
+
+  .zone { fill: var(--panel); stroke: var(--edge); stroke-width: 1.5; rx: 14; }
+  .zonelabel { fill: var(--dim); font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+
+  .comp rect { fill: var(--box); stroke: var(--edge); stroke-width: 1.5; rx: 10; transition: stroke .3s, filter .3s, opacity .4s; }
+  .comp text { fill: var(--text); font-size: 14px; font-weight: 600; text-anchor: middle; }
+  .comp .tag { fill: var(--dim); font-size: 10.5px; font-weight: 400; }
+  .comp.lit rect { stroke-width: 2.5; filter: drop-shadow(0 0 7px rgba(157,185,255,.55)); }
+  .comp.ghost { opacity: .18; }
+
+  .wire { stroke: #334261; stroke-width: 1.6; fill: none; transition: stroke .3s, opacity .3s; }
+  .wire.watch { stroke-dasharray: 5 5; }
+  .wire.lit { stroke: #6f87c4; stroke-width: 2.4; }
+  .wire.off { opacity: .25; }
+
+  .pulse-req { fill: var(--req); filter: drop-shadow(0 0 5px var(--req)); }
+  .pulse-evt { fill: none; stroke: var(--evt); stroke-width: 3; filter: drop-shadow(0 0 5px var(--evt)); }
+  .flowlabel { font-size: 12px; font-weight: 700; text-anchor: middle;
+               paint-order: stroke; stroke: #0f1420; stroke-width: 4px; }
+  .flowlabel.req { fill: var(--req); }
+  .flowlabel.evt { fill: var(--evt); }
+
+  #caption {
+    width: min(1180px, 97vw); background: var(--panel); border: 1.5px solid var(--edge);
+    border-radius: 12px; padding: 14px 20px; margin-top: 10px; min-height: 92px;
+  }
+  #captitle { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+  #captext  { color: #c6d0e2; font-size: 14.5px; }
+  #captext code { background: #0d1322; border: 1px solid var(--edge); border-radius: 5px; padding: 1px 6px; font-size: 13px; color: #a8c4ff; }
+  #captext .rq { color: var(--req); font-weight: 700; }
+  #captext .ev { color: var(--evt); font-weight: 700; }
+
+  #controls { display: flex; gap: 10px; align-items: center; margin: 14px 0 8px; }
+  button {
+    background: var(--box); color: var(--text); border: 1.5px solid var(--edge);
+    border-radius: 9px; padding: 8px 18px; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  button:hover { border-color: var(--hub); }
+  button.primary { background: var(--hub); border-color: var(--hub); color: #0b1020; }
+  #dots { display: flex; gap: 6px; margin: 0 8px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #2e3b55; cursor: pointer; }
+  .dot.on { background: var(--hub); }
+  #hint { color: var(--dim); font-size: 12px; margin-bottom: 18px; }
+  .legend { display: flex; gap: 26px; color: var(--dim); font-size: 12.5px; margin-top: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .sw { display: inline-block; width: 28px; height: 0; border-top: 2px solid #52658f; }
+  .sw.dash { border-top-style: dashed; }
+  .bead { display: inline-block; width: 11px; height: 11px; border-radius: 50%; }
+  .bead.req { background: var(--req); box-shadow: 0 0 6px var(--req); }
+  .bead.evt { background: transparent; border: 3px solid var(--evt); box-shadow: 0 0 6px var(--evt); }
+</style>
+</head>
+<body>
+<h1>Kubernetes architecture: who talks to whom</h1>
+<div class="sub">The life of <code style="color:#a8c4ff">kubectl apply deployment.yaml</code>, one conversation at a time</div>
+
+<div id="stage">
+<svg viewBox="0 0 1200 690" aria-label="Kubernetes architecture animation">
+  <!-- zones -->
+  <rect class="zone" x="30"  y="120" width="540" height="545" rx="14"/>
+  <rect class="zone" x="620" y="120" width="550" height="545" rx="14"/>
+  <text class="zonelabel" x="50"  y="150">Control plane</text>
+  <text class="zonelabel" x="640" y="150">Worker node (every node)</text>
+
+  <!-- wires (drawn before boxes so they sit underneath) -->
+  <path id="w_kubectl_api" class="wire" d="M 190 76 Q 300 90 300 168"/>
+  <path id="w_api_etcd"    class="wire" d="M 300 236 L 300 540"/>
+  <path id="w_sched_api"   class="wire watch" d="M 150 382 Q 160 290 220 230"/>
+  <path id="w_cm_api"      class="wire watch" d="M 448 382 Q 440 290 380 230"/>
+  <path id="w_kubelet_api" class="wire watch" d="M 668 198 Q 520 160 405 196"/>
+  <path id="w_proxy_api"   class="wire watch" d="M 1028 170 Q 700 30 390 172"/>
+  <path id="w_dns_api"     class="wire watch" d="M 1010 532 Q 660 700 330 240"/>
+  <path id="w_kubelet_cri" class="wire" d="M 745 228 L 745 318"/>
+  <path id="w_cri_pod"     class="wire" d="M 735 378 L 722 448"/>
+  <path id="w_proxy_ipt"   class="wire" d="M 1030 228 L 1030 318"/>
+  <path id="w_pod_dns"     class="wire" d="M 790 480 L 938 528"/>
+
+  <!-- components -->
+  <g class="comp" id="c_kubectl">
+    <rect x="60" y="34" width="190" height="52"/>
+    <text x="155" y="57">you + kubectl</text>
+    <text class="tag" x="155" y="74">the only door: the API</text>
+  </g>
+
+  <g class="comp" id="c_api">
+    <rect x="190" y="168" width="220" height="68" style="stroke:#4f8ef7"/>
+    <text x="300" y="196">kube-apiserver</text>
+    <text class="tag" x="300" y="215">authn, authz, admission. THE HUB</text>
+  </g>
+
+  <g class="comp" id="c_etcd">
+    <rect x="215" y="540" width="170" height="60" style="stroke:#f0b350"/>
+    <text x="300" y="565">etcd</text>
+    <text class="tag" x="300" y="584">the only database</text>
+  </g>
+
+  <g class="comp" id="c_sched">
+    <rect x="58" y="382" width="184" height="60" style="stroke:#a07df0"/>
+    <text x="150" y="407">kube-scheduler</text>
+    <text class="tag" x="150" y="426">decides WHERE, never runs</text>
+  </g>
+
+  <g class="comp" id="c_cm">
+    <rect x="356" y="382" width="184" height="60" style="stroke:#46c99a"/>
+    <text x="448" y="407">controller-manager</text>
+    <text class="tag" x="448" y="426">reconcile loops: desired = real</text>
+  </g>
+
+  <g class="comp" id="c_kubelet">
+    <rect x="668" y="170" width="155" height="58" style="stroke:#ef7a95"/>
+    <text x="745" y="194">kubelet</text>
+    <text class="tag" x="745" y="213">node agent (systemd)</text>
+  </g>
+
+  <g class="comp" id="c_cri">
+    <rect x="660" y="320" width="172" height="58" style="stroke:#5fc0ee"/>
+    <text x="746" y="344">container runtime</text>
+    <text class="tag" x="746" y="363">containerd, via CRI</text>
+  </g>
+
+  <g class="comp" id="c_proxy">
+    <rect x="950" y="170" width="160" height="58" style="stroke:#e8d35f"/>
+    <text x="1030" y="194">kube-proxy</text>
+    <text class="tag" x="1030" y="213">DaemonSet on every node</text>
+  </g>
+
+  <g class="comp" id="c_ipt">
+    <rect x="950" y="320" width="160" height="50"/>
+    <text x="1030" y="342">iptables rules</text>
+    <text class="tag" x="1030" y="359">ClusterIP -&gt; pod IPs</text>
+  </g>
+
+  <g class="comp" id="c_pod" style="opacity:0">
+    <rect x="660" y="450" width="130" height="54"/>
+    <text x="725" y="473">app pod</text>
+    <text class="tag" x="725" y="491">your container</text>
+  </g>
+
+  <g class="comp" id="c_dns">
+    <rect x="940" y="505" width="170" height="54" style="stroke:#67d8c9"/>
+    <text x="1025" y="528">CoreDNS</text>
+    <text class="tag" x="1025" y="546">pods behind svc kube-dns</text>
+  </g>
+
+  <g id="pulses"></g>
+</svg>
+</div>
+
+<div id="caption">
+  <div id="captitle"></div>
+  <div id="captext"></div>
+</div>
+
+<div id="controls">
+  <button id="prev">&#8592; Prev</button>
+  <button id="play" class="primary">&#9654; Play</button>
+  <button id="next">Next &#8594;</button>
+  <div id="dots"></div>
+  <button id="restart">Restart</button>
+</div>
+<div class="legend">
+  <span><span class="bead req"></span> REQUEST: the sender is acting (label says who calls what)</span>
+  <span><span class="bead evt"></span> WATCH EVENT: hub streams a change to a subscriber</span>
+  <span><span class="sw dash"></span> watch connection (opened BY the watcher, kept alive)</span>
+</div>
+<div id="hint">arrow keys to step, space to play/pause</div>
+
+<script>
+const svg = document.querySelector('svg');
+const pulseLayer = document.getElementById('pulses');
+
+// flow: {wire, rev, delay, kind: 'req'|'evt', label}
+// Wire forward direction = first component named in the id toward the second,
+// so w_sched_api forward is scheduler -> apiserver, rev is apiserver -> scheduler.
+const STEPS = [
+  {
+    title: "0. The hub rule, and how watching works",
+    text: "Nobody polls and nobody is called: each component <span class='rq'>REQUESTS</span> a watch from the API server once (blue dots: scheduler, controller-manager, kubelet, kube-proxy, CoreDNS all dial the hub), then <span class='ev'>EVENTS</span> stream back over that same connection (green rings). The hub never dials out to components, and only the hub ever talks to etcd.",
+    lit: ["c_api","c_etcd","c_sched","c_cm","c_kubelet","c_proxy","c_dns"],
+    wires: ["w_api_etcd","w_sched_api","w_cm_api","w_kubelet_api","w_proxy_api","w_dns_api"],
+    flows: [
+      {wire:"w_sched_api",   kind:"req", label:"opens watch"},
+      {wire:"w_cm_api",      kind:"req", label:"opens watch", delay:300},
+      {wire:"w_kubelet_api", kind:"req", label:"opens watch", delay:600},
+      {wire:"w_proxy_api",   kind:"req", label:"opens watch", delay:900},
+      {wire:"w_dns_api",     kind:"req", label:"opens watch", delay:1200},
+      {wire:"w_sched_api",   kind:"evt", rev:true, label:"events stream back", delay:2600},
+      {wire:"w_cm_api",      kind:"evt", rev:true, label:"events stream back", delay:2900},
+      {wire:"w_kubelet_api", kind:"evt", rev:true, label:"events stream back", delay:3200}
+    ]
+  },
+  {
+    title: "1. kubectl apply -f deployment.yaml",
+    text: "<span class='rq'>REQUESTER: you.</span> kubectl sends one HTTP request to the API server, which runs three gates in order: authentication (who are you), authorization (RBAC: may you), admission (mutate/validate). Nothing is watching anything here, and nothing has run anywhere yet.",
+    lit: ["c_kubectl","c_api"],
+    wires: ["w_kubectl_api"],
+    flows: [{wire:"w_kubectl_api", kind:"req", label:"kubectl: POST Deployment"}]
+  },
+  {
+    title: "2. Persist to etcd",
+    text: "<span class='rq'>REQUESTER: the API server</span>, the only component allowed to. It writes the Deployment to etcd and gets an ack back. etcd never initiates anything; it only answers the hub. This is why an etcd snapshot captures, and a restore rewinds, the ENTIRE cluster.",
+    lit: ["c_api","c_etcd"],
+    wires: ["w_api_etcd"],
+    flows: [
+      {wire:"w_api_etcd", kind:"req", label:"apiserver: write"},
+      {wire:"w_api_etcd", kind:"req", rev:true, label:"etcd: ack", delay:900}
+    ]
+  },
+  {
+    title: "3. controller-manager: make desired real",
+    text: "<span class='ev'>WATCHER: controller-manager</span> gets the event (new Deployment, no ReplicaSet). It responds as a <span class='rq'>REQUESTER</span>: the deployment controller creates the ReplicaSet, the replicaset controller creates Pod OBJECTS, all via the hub, all persisted to etcd. The pods are Pending: records with no nodeName, no containers.",
+    lit: ["c_cm","c_api","c_etcd"],
+    wires: ["w_cm_api","w_api_etcd"],
+    flows: [
+      {wire:"w_cm_api", kind:"evt", rev:true, label:"event: new Deployment"},
+      {wire:"w_cm_api", kind:"req", label:"create ReplicaSet + Pods", delay:1100},
+      {wire:"w_api_etcd", kind:"req", label:"persist", delay:2000}
+    ]
+  },
+  {
+    title: "4. scheduler: decide WHERE",
+    text: "<span class='ev'>WATCHER: scheduler</span> gets the event (pod with empty nodeName). It filters nodes (taints, affinity, resources), scores the rest, then turns <span class='rq'>REQUESTER</span> for exactly one write: set spec.nodeName. That is its whole job; it never contacts the chosen node.",
+    lit: ["c_sched","c_api","c_etcd"],
+    wires: ["w_sched_api","w_api_etcd"],
+    flows: [
+      {wire:"w_sched_api", kind:"evt", rev:true, label:"event: pod has no node"},
+      {wire:"w_sched_api", kind:"req", label:"write nodeName", delay:1100},
+      {wire:"w_api_etcd", kind:"req", label:"persist", delay:2000}
+    ]
+  },
+  {
+    title: "5. kubelet: that pod is mine",
+    text: "<span class='ev'>WATCHER: the kubelet</span> on the chosen node (the one component running as a systemd service, not a pod). Its watch filter is pods bound to MY node, so the nodeName write from step 4 is exactly what triggers it. Scheduler dead? Writing nodeName yourself triggers this same event: manual scheduling.",
+    lit: ["c_kubelet","c_api"],
+    wires: ["w_kubelet_api"],
+    flows: [{wire:"w_kubelet_api", kind:"evt", rev:true, label:"event: pod bound to this node"}]
+  },
+  {
+    title: "6. CRI: actually run it",
+    text: "<span class='rq'>REQUESTER: the kubelet</span>, calling the container runtime over the local CRI socket: pull image, create sandbox, start containers. No watching here, plain RPCs on one machine. This pair keeps working when the API server is down, which is why crictl ps / crictl logs on the node is your debugger then.",
+    lit: ["c_kubelet","c_cri","c_pod"],
+    wires: ["w_kubelet_cri","w_cri_pod"],
+    flows: [
+      {wire:"w_kubelet_cri", kind:"req", label:"kubelet: CRI RunPodSandbox"},
+      {wire:"w_cri_pod", kind:"req", label:"start containers", delay:900}
+    ],
+    showPod: true
+  },
+  {
+    title: "7. Status flows back up",
+    text: "<span class='rq'>REQUESTER: the kubelet</span> again, pushing PodStatus and node heartbeats to the hub, which persists them. kubectl get pods reads THIS data back. A kubelet that stops requesting = node NotReady, condition Unknown, even while its containers keep running.",
+    lit: ["c_kubelet","c_api","c_etcd"],
+    wires: ["w_kubelet_api","w_api_etcd"],
+    flows: [
+      {wire:"w_kubelet_api", kind:"req", label:"kubelet: status + heartbeat"},
+      {wire:"w_api_etcd", kind:"req", label:"persist", delay:900}
+    ]
+  },
+  {
+    title: "8. kube-proxy: make the Service real",
+    text: "<span class='ev'>WATCHER: kube-proxy</span> on EVERY node gets Service and EndpointSlice events. It responds as a <span class='rq'>REQUESTER</span> against the node's kernel, not the API: programs iptables DNAT rules, ClusterIP:port to pod IPs. No proxy process in the data path. Proof: <code>iptables-save | grep &lt;svc-name&gt;</code>.",
+    lit: ["c_proxy","c_api","c_ipt"],
+    wires: ["w_proxy_api","w_proxy_ipt"],
+    flows: [
+      {wire:"w_proxy_api", kind:"evt", rev:true, label:"event: Service / EndpointSlice"},
+      {wire:"w_proxy_ipt", kind:"req", label:"program DNAT rules", delay:1100}
+    ]
+  },
+  {
+    title: "9. CoreDNS: names into ClusterIPs",
+    text: "Two roles at once: <span class='ev'>WATCHER</span> toward the hub (Service events keep its records fresh) and server for <span class='rq'>REQUESTS</span> from pods, whose resolv.conf points at the kube-dns ClusterIP. Query my-svc.my-ns.svc.cluster.local, answer: the ClusterIP, which step 8's iptables then DNAT to a pod. Config: the coredns ConfigMap (Corefile).",
+    lit: ["c_dns","c_pod","c_api"],
+    wires: ["w_pod_dns","w_dns_api"],
+    flows: [
+      {wire:"w_pod_dns", kind:"req", label:"pod: DNS query my-svc"},
+      {wire:"w_dns_api", kind:"evt", rev:true, label:"event: Services change", delay:700},
+      {wire:"w_pod_dns", kind:"req", rev:true, label:"answer: ClusterIP", delay:1700}
+    ],
+    showPod: true
+  },
+  {
+    title: "10. Recap: requesters act, watchers react",
+    text: "<span class='rq'>Requests</span> flow INTO the hub (kubectl, controllers' writes, kubelet status) or sideways on one machine (CRI, iptables, DNS). <span class='ev'>Watch events</span> flow OUT of the hub to the five subscribers that asked. Troubleshooting is asking: which requester stopped acting, or which watcher stopped hearing?",
+    lit: ["c_kubectl","c_api","c_etcd","c_sched","c_cm","c_kubelet","c_cri","c_proxy","c_ipt","c_pod","c_dns"],
+    wires: ["w_kubectl_api","w_api_etcd","w_sched_api","w_cm_api","w_kubelet_api","w_proxy_api","w_dns_api","w_kubelet_cri","w_cri_pod","w_proxy_ipt","w_pod_dns"],
+    flows: [
+      {wire:"w_kubectl_api", kind:"req", label:"request"},
+      {wire:"w_api_etcd", kind:"req", label:"write", delay:400},
+      {wire:"w_cm_api", kind:"evt", rev:true, label:"event", delay:800},
+      {wire:"w_sched_api", kind:"evt", rev:true, label:"event", delay:1200},
+      {wire:"w_kubelet_api", kind:"evt", rev:true, label:"event", delay:1600},
+      {wire:"w_kubelet_cri", kind:"req", label:"CRI", delay:2000},
+      {wire:"w_proxy_ipt", kind:"req", label:"iptables", delay:2400},
+      {wire:"w_pod_dns", kind:"req", label:"DNS", delay:2800}
+    ],
+    showPod: true
+  }
+];
+
+let step = 0, playing = false, playTimer = null, animHandles = [];
+
+const dotsBox = document.getElementById('dots');
+STEPS.forEach((_, i) => {
+  const d = document.createElement('div');
+  d.className = 'dot'; d.onclick = () => { stopPlay(); go(i); };
+  dotsBox.appendChild(d);
+});
+
+function clearPulses() {
+  animHandles.forEach(h => cancelAnimationFrame(h.raf));
+  animHandles = [];
+  pulseLayer.innerHTML = '';
+}
+
+function spawnPulse(flow) {
+  const path = document.getElementById(flow.wire);
+  const len = path.getTotalLength();
+  const ns = 'http://www.w3.org/2000/svg';
+  const kind = flow.kind || 'req';
+
+  const c = document.createElementNS(ns, 'circle');
+  c.setAttribute('r', kind === 'evt' ? 6.5 : 6);
+  c.setAttribute('class', kind === 'evt' ? 'pulse-evt' : 'pulse-req');
+  c.style.opacity = 0;
+  pulseLayer.appendChild(c);
+
+  const t = document.createElementNS(ns, 'text');
+  t.setAttribute('class', 'flowlabel ' + kind);
+  t.textContent = flow.label || '';
+  t.style.opacity = 0;
+  pulseLayer.appendChild(t);
+
+  const dur = Math.max(1100, len * 2.4);
+  const handle = {raf: 0};
+  let start = null;
+  function frame(ts) {
+    if (start === null) start = ts + (flow.delay || 0);
+    const tt = (ts - start) / dur;
+    if (tt < 0) { handle.raf = requestAnimationFrame(frame); return; }
+    const cycle = tt % 1.9;              // pause between repeats
+    if (cycle <= 1) {
+      const p = path.getPointAtLength((flow.rev ? 1 - cycle : cycle) * len);
+      c.setAttribute('cx', p.x); c.setAttribute('cy', p.y);
+      t.setAttribute('x', p.x); t.setAttribute('y', p.y - 14);
+      const o = cycle < .07 ? cycle / .07 : cycle > .93 ? (1 - cycle) / .07 : 1;
+      c.style.opacity = o; t.style.opacity = o;
+    } else { c.style.opacity = 0; t.style.opacity = 0; }
+    handle.raf = requestAnimationFrame(frame);
+  }
+  handle.raf = requestAnimationFrame(frame);
+  animHandles.push(handle);
+}
+
+function go(i) {
+  step = (i + STEPS.length) % STEPS.length;
+  const s = STEPS[step];
+  clearPulses();
+  document.querySelectorAll('.comp').forEach(el => {
+    el.classList.toggle('lit', s.lit.includes(el.id));
+    el.classList.toggle('ghost', !s.lit.includes(el.id) && el.id !== 'c_pod');
+  });
+  document.getElementById('c_pod').style.opacity = s.showPod ? 1 : 0;
+  document.querySelectorAll('.wire').forEach(w => {
+    w.classList.toggle('lit', s.wires.includes(w.id));
+    w.classList.toggle('off', !s.wires.includes(w.id));
+  });
+  s.flows.forEach(spawnPulse);
+  document.getElementById('captitle').textContent = s.title;
+  document.getElementById('captext').innerHTML = s.text;
+  [...dotsBox.children].forEach((d, j) => d.classList.toggle('on', j === step));
+}
+
+function stopPlay() {
+  playing = false; clearInterval(playTimer);
+  document.getElementById('play').innerHTML = '&#9654; Play';
+}
+function startPlay() {
+  playing = true;
+  document.getElementById('play').innerHTML = '&#10073;&#10073; Pause';
+  playTimer = setInterval(() => go(step + 1), 8000);
+}
+
+document.getElementById('prev').onclick = () => { stopPlay(); go(step - 1); };
+document.getElementById('next').onclick = () => { stopPlay(); go(step + 1); };
+document.getElementById('restart').onclick = () => { stopPlay(); go(0); };
+document.getElementById('play').onclick = () => playing ? stopPlay() : startPlay();
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') { stopPlay(); go(step + 1); }
+  if (e.key === 'ArrowLeft')  { stopPlay(); go(step - 1); }
+  if (e.key === ' ') { e.preventDefault(); playing ? stopPlay() : startPlay(); }
+});
+
+go(0);
+</script>
+</body>
+</html>

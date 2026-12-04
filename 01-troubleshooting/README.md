@@ -2,7 +2,9 @@
 
 One file per topic in this folder; the checklist below links to a
 topic's notes once they exist. Debugging write-ups go in
-[02-scenarios.md](02-scenarios.md).
+[02-scenarios.md](02-scenarios.md). Pre-exam revision plan with the
+KodeKloud video/lab list:
+[03-revision-checklist.md](03-revision-checklist.md).
 
 ## Checklist
 

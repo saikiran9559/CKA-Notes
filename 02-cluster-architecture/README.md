@@ -23,3 +23,13 @@ one-line memory hook, plus the create-a-deployment flow end to end.
 - [ ] etcd backup and restore: [02-etcd-backup-restore.md](02-etcd-backup-restore.md)
 - [ ] Admission controllers:
   [03-admission-controllers.md](03-admission-controllers.md)
+- [ ] The kubelet: config layers, NotReady drill, journalctl:
+  [06-kubelet.md](06-kubelet.md)
+- [ ] crictl and node-level debugging (dead apiserver drill):
+  [07-crictl-node-debugging.md](07-crictl-node-debugging.md)
+- [ ] Certificates: locations, reading, expiry, renewal:
+  [08-certificates.md](08-certificates.md)
+- [ ] Audit policy: levels, rule ordering, apiserver wiring:
+  [09-audit-policy.md](09-audit-policy.md)
+- [ ] Pod Security Standards: profiles and namespace labels:
+  [10-pod-security-standards.md](10-pod-security-standards.md)

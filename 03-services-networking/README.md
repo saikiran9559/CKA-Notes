@@ -12,5 +12,6 @@ topic's notes once they exist.
 - [ ] Ingress controllers and Ingress resources
 - [ ] CoreDNS: config, resolution, debugging; service DNS names:
   [01-service-dns.md](01-service-dns.md)
-- [ ] Network policies: default deny, allow rules, selectors
+- [ ] Network policies: default deny, allow rules, selectors:
+  [03-network-policies.md](03-network-policies.md)
 - [ ] CNI plugins: where configs live, picking one at install time

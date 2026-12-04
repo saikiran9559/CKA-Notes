@@ -21,6 +21,8 @@ checklist below links to a topic's notes once they exist.
   [08-node-selectors-and-affinity.md](08-node-selectors-and-affinity.md)
 - [ ] Affinity vs taints, and the dedicated-node recipe:
   [09-affinity-vs-taints.md](09-affinity-vs-taints.md)
+- [ ] Pod affinity and anti-affinity, co-locate and spread:
+  [17-pod-affinity-antiaffinity.md](17-pod-affinity-antiaffinity.md)
 - [ ] Commands and args, ENTRYPOINT/CMD mapping:
   [12-commands-and-args.md](12-commands-and-args.md)
 - [ ] Init containers and native sidecars:

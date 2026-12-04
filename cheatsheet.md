@@ -133,6 +133,52 @@ More logs flags that answer whole questions: `--tail=<n>`,
 `-l <key>=<value>` (logs across a workload's pods),
 `--all-containers` (multi-container pod without naming each).
 
+## Node NotReady: the ssh drill
+
+`k describe no <node-name>` first, read Conditions. `Ready: Unknown`
+("Kubelet stopped posting node status") = kubelet silent, the problem
+is ON the node; `Ready: False` + a named reason (disk/PID pressure) =
+kubelet alive and the reason IS the fix. When silent, ssh in:
+
+```sh
+systemctl status kubelet            # dead? crashing? running?
+sudo systemctl start kubelet        # if inactive (dead)
+sudo systemctl enable kubelet       # survive reboot; graders check
+journalctl -u kubelet --no-pager | tail -50   # if crashing: last error before each restart
+```
+
+Crash-loop signatures in the journal and where the planted typo is:
+
+- "failed to load Kubelet config" / bad CA path ->
+  `/var/lib/kubelet/config.yaml`
+- "dial tcp ... connection refused" to apiserver -> wrong server/port
+  in `/etc/kubernetes/kubelet.conf`
+- cert date errors -> `openssl x509 -in <cert> -noout -dates`
+
+`systemctl daemon-reload` only if you edited the systemd unit or its
+drop-ins, not for kubelet yaml changes. Verify from the control
+plane after: `k get no` (Ready in ~10-30s), then the workload pods.
+
+## Certificates: reading and expiry
+
+```sh
+openssl x509 -noout -text -in /etc/kubernetes/pki/apiserver.crt
+                                  # everything: Subject (CN/O), Issuer,
+                                  # Validity, SANs; THE cert inspector
+openssl x509 -noout -dates -in <cert>        # just notBefore/notAfter
+openssl x509 -noout -subject -in <cert>      # just CN and groups (O=)
+openssl req -noout -subject -in <file>.csr   # same for a CSR, BEFORE approving
+sudo kubeadm certs check-expiration          # whole cluster's expiry table at once
+sudo kubeadm certs renew <name|all>          # renew (restart components after)
+```
+
+Certs live in /etc/kubernetes/pki/ (etcd's under pki/etcd/); the
+kubelet's in /var/lib/kubelet/pki/. "Which user/group is this cert
+for" = -subject (CN = user, O = groups); "is it expired" = -dates;
+"what hostnames does the apiserver cert cover" = -text, read the
+SANs block.
+
+
 ## Output filtering and formatting (free points, fiddly syntax)
 
 Two halves of the same question type: filtering picks WHICH objects
@@ -169,11 +215,84 @@ k get po -o custom-columns="NAME:.metadata.name,PRIORITY:.spec.priorityClassName
 k get po -o custom-columns="NAME:.metadata.name,IMAGE:.spec.containers[0].image" > <file>
 k get no -o jsonpath='{.items[*].status.nodeInfo.osImage}'
 k get po --sort-by=.metadata.creationTimestamp
+k get po -o name                              # one per line: pod/<name>
 ```
+
+Multi-field lines (killer.sh favorite) take a range loop; literal
+separators are their own {"..."} chunks, and {end} is mandatory:
+
+```sh
+k get po -o jsonpath='{range .items[*]}{.metadata.name}{" "}{.status.qosClass}{"\n"}{end}'
+k get po -o jsonpath='{.items[?(@.status.qosClass=="Burstable")].metadata.name}'   # filter
+```
+
+Single quotes OUTSIDE the expression keep the inner double quotes
+safe from the shell; filters and comparisons never work without
+both layers. Drill: practice/output-formatting/03-jsonpath-range.
+
+`-o name` is the fastest "just the names, to a file" answer
+(`k get po -o name > <file>`) and feeds loops/xargs directly, BUT it
+prints the `pod/` prefix, which `k delete`/`k describe` accept
+happily. If the answer file must contain BARE names (no prefix), use
+`k get po -o custom-columns=:metadata.name --no-headers` or jsonpath
+instead; read the question's example output carefully before picking.
 
 Modifiers that pair with both halves: `--no-headers` (when the answer
 file must not contain the header row), `-A`, and `--sort-by=<path>`.
 Copy column headers verbatim from the question when it dictates them.
+
+## Heredocs: paste YAML straight where it belongs
+
+```sh
+kubectl apply -f - <<'EOF'          # no file at all; -f - = stdin
+<yaml>
+EOF
+
+cat <<'EOF' > /path/file.yaml       # write a file (root shells)
+<yaml>
+EOF
+
+sudo tee /path/file.yaml >/dev/null <<'EOF'   # root-owned path, non-root shell
+<yaml>
+EOF
+
+ssh <node> "cat > /path/file.yaml" <<'EOF'    # write on ANOTHER node
+<yaml>
+EOF
+```
+
+Quoting decides expansion: `<<'EOF'` = literal (right for YAML with
+$ in it); unquoted `<<EOF` = shell expands `$VAR`/`$(...)` inside
+first (right for templating a value in). Literal `$TARGET` showing
+up in the written file = you quoted when you should not have.
+Marker word is arbitrary; pick one the content cannot contain.
+Heredocs are for shapes kubectl cannot generate (static pods,
+netpols, PVs); for standard objects `$do > file.yaml` stays faster.
+
+## scp: files between nodes
+
+```sh
+scp /root/file node01:/root/            # push (source first, dest second)
+scp node01:/opt/etcd-backup/snap.db /root/   # pull
+scp -r /root/dir node01:/root/          # directories
+scp -P 2222 file host:/path/            # port is CAPITAL -P (ssh uses -p)
+```
+
+WHERE the answer file lives is graded: "save to /root/x.txt on
+ckaXXXX" means the student host, not the node you are ssh-ed into.
+Often no scp needed at all: `ssh <node> '<command>' > /root/x.txt`
+runs remotely but writes LOCALLY.
+
+## VS Code settings: the fast way
+
+No digging through menus. `Ctrl+P` (Cmd+P on Mac), type `>` to get
+the command palette, then just search the setting by name:
+
+- `> auto save` - toggle Auto Save (saves on its own, no Ctrl+S)
+- `> indent using spaces` - set tab width for the current file
+- `> convert indentation to spaces` - fix a file that mixes tabs/spaces
+
+Tabs are invalid in YAML, so keep Tab = 2 spaces for manifests.
 
 ## Shortnames: type less
 

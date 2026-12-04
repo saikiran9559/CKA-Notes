@@ -21,6 +21,32 @@ k taint node <node-name> <key>-                       # remove all effects of ke
 k describe node <node-name> | grep -i taints          # inspect
 ```
 
+## Reading a taint string (the value is OPTIONAL)
+
+Format: `key[=value]:effect`. No `=` present means the taint has an
+EMPTY value, which is common and meaningful:
+
+```
+dedicated=gpu:NoSchedule                        # key=dedicated, value=gpu
+node-role.kubernetes.io/control-plane:NoSchedule # key only, value empty
+```
+
+The second is what every kubeadm control plane node carries; the
+key existing IS the whole signal. Same convention in describe's
+Labels block: `node-role.kubernetes.io/control-plane=` with a
+trailing `=` and nothing after is a label with an empty value.
+
+Toleration consequence: for a valueless taint use
+`operator: Exists` (no value line, matches regardless). `Equal`
+would need `value: ""` explicitly, which works but is fragile and
+easy to get wrong; Exists is the idiom. And the add/remove commands
+simply omit the `=value` part:
+
+```sh
+k taint node <node-name> <key>:<effect>     # add valueless
+k taint node <node-name> <key>:<effect>-    # remove it
+```
+
 ## The three effects
 
 | Effect | Meaning |

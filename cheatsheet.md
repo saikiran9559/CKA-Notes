@@ -274,9 +274,14 @@ netpols, PVs); for standard objects `$do > file.yaml` stays faster.
 ```sh
 scp /root/file node01:/root/            # push (source first, dest second)
 scp node01:/opt/etcd-backup/snap.db /root/   # pull
-scp -r /root/dir node01:/root/          # directories
+scp -r /root/dir node01:/root/          # directories (push)
+scp -r node01:/etc/kubernetes/pki /root/     # directories (pull)
 scp -P 2222 file host:/path/            # port is CAPITAL -P (ssh uses -p)
 ```
+
+With `-r` the SOURCE dir itself is created inside the destination:
+`scp -r /root/dir node01:/root/` gives `/root/dir` on node01. To copy
+only the CONTENTS into an existing dir, use `scp -r /root/dir/* ...`.
 
 WHERE the answer file lives is graded: "save to /root/x.txt on
 ckaXXXX" means the student host, not the node you are ssh-ed into.

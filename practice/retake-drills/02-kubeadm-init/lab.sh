@@ -9,11 +9,15 @@ set -euo pipefail
 echo "🔧 Setting up Drill 2: pre-flight..."
 
 if ! command -v kubeadm >/dev/null 2>&1; then
-  echo "❌ ERROR: kubeadm not installed; finish Drill 1 first."
+  echo "❌ kubeadm not installed. This drill is part 2 of a pair: installing"
+  echo "   kubeadm/containerd IS Drill 1's task, on this same machine."
+  echo "   Either solve Drill 1 now:   bash ../01-deb-cri-setup/lab.sh setup"
+  echo "   or fast-forward past it:    bash ../01-deb-cri-setup/solution.sh"
   exit 1
 fi
 if [ "$(systemctl is-active containerd 2>/dev/null)" != "active" ]; then
-  echo "❌ ERROR: containerd not running; finish Drill 1 first."
+  echo "❌ containerd not running; finish Drill 1 first (or fast-forward:"
+  echo "   bash ../01-deb-cri-setup/solution.sh)."
   exit 1
 fi
 

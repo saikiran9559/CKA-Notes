@@ -6,6 +6,7 @@ Run at exam start:
 export do="--dry-run=client -o yaml"
 export now="--force --grace-period=0"
 alias kgp='k get pods'
+alias kg='k get'
 alias kgn='k get nodes'
 alias kd='k describe'
 alias kaf='k apply -f'

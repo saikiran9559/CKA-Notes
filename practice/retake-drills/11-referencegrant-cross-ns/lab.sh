@@ -3,27 +3,37 @@
 # Usage: bash lab.sh setup|verify|cleanup
 
 GWAPI_URL="https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.2.1/standard-install.yaml"
+NGF_VERSION="v1.6.2"
+NGF_CRDS="https://raw.githubusercontent.com/nginx/nginx-gateway-fabric/${NGF_VERSION}/deploy/crds.yaml"
+NGF_DEPLOY="https://raw.githubusercontent.com/nginx/nginx-gateway-fabric/${NGF_VERSION}/deploy/nodeport/deploy.yaml"
+GW_NODEPORT=30080
 
 do_setup() {
 set -euo pipefail
 
 echo "🔧 Setting up Drill 11: cross-namespace backend..."
 
+# Gateway API CRDs + a REAL controller (NGINX Gateway Fabric) so that
+# RefNotPermitted and the resulting 500 are actually observable.
 kubectl apply -f "$GWAPI_URL"
+kubectl apply -f "$NGF_CRDS"
+kubectl apply -f "$NGF_DEPLOY"
+# pin the data-plane NodePort so curl targets are predictable, and
+# switch externalTrafficPolicy to Cluster so the NodePort answers on
+# EVERY node, not only the one running the NGF pod
+kubectl patch svc nginx-gateway -n nginx-gateway --type=json \
+  -p "[{\"op\":\"add\",\"path\":\"/spec/ports/0/nodePort\",\"value\":${GW_NODEPORT}},
+      {\"op\":\"replace\",\"path\":\"/spec/externalTrafficPolicy\",\"value\":\"Cluster\"}]"
+kubectl rollout status -n nginx-gateway deploy/nginx-gateway --timeout=180s
+
 for NS in shop payments; do
   kubectl create namespace "$NS" --dry-run=client -o yaml | kubectl apply -f -
 done
 kubectl delete httproute checkout -n shop --ignore-not-found 2>/dev/null || true
 kubectl delete referencegrant allow-shop-routes -n payments --ignore-not-found 2>/dev/null || true
 
+# GatewayClass `nginx` is created by the NGF manifest above.
 kubectl apply -f - <<'EOF'
-apiVersion: gateway.networking.k8s.io/v1
-kind: GatewayClass
-metadata:
-  name: nginx
-spec:
-  controllerName: example.com/nginx-gateway-controller
----
 apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
 metadata:
@@ -70,6 +80,8 @@ kubectl get crd referencegrants.gateway.networking.k8s.io >/dev/null
 touch /tmp/.retake-r11-setup
 echo ""
 echo "✅ Environment ready. Start your timer!"
+echo "   Test through the gateway with:"
+echo "   curl -s -o /dev/null -w '%{http_code}\\n' -H 'Host: shop.example.com' http://localhost:${GW_NODEPORT}/pay"
 }
 
 do_verify() {
@@ -102,6 +114,25 @@ kubectl get svc payments-api -n shop >/dev/null 2>&1 \
   && bad "a payments-api copy exists in shop; cross-ns reference was the task" \
   || ok "no duplicated service in shop"
 
+# Live behavior: the controller must have resolved the cross-ns ref
+# (grant in place -> ResolvedRefs=True) and traffic must flow.
+RR=""
+for _ in 1 2 3 4 5 6; do
+  RR=$(jp $R -o jsonpath='{.status.parents[0].conditions[?(@.type=="ResolvedRefs")].status}')
+  [ "$RR" = "True" ] && break
+  sleep 2
+done
+check "ResolvedRefs condition True (grant accepted)" "$RR" "True"
+
+CODE=""
+for _ in 1 2 3 4 5 6 7 8 9 10; do
+  CODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 \
+    -H 'Host: shop.example.com' "http://localhost:${GW_NODEPORT}/pay" 2>/dev/null)
+  [ "$CODE" = "200" ] && break
+  sleep 2
+done
+check "curl /pay through the gateway returns 200" "$CODE" "200"
+
 echo ""
 echo "=== $PASS passed, $FAIL failed ==="
 [ "$FAIL" -eq 0 ]
@@ -111,7 +142,10 @@ do_cleanup() {
 set -u
 echo "🧹 Cleaning up Drill 11..."
 kubectl delete namespace shop payments --ignore-not-found 2>/dev/null || true
+kubectl delete -f "$NGF_DEPLOY" --ignore-not-found 2>/dev/null \
+  || kubectl delete namespace nginx-gateway --ignore-not-found 2>/dev/null || true
 kubectl delete gatewayclass nginx --ignore-not-found 2>/dev/null || true
+kubectl delete -f "$NGF_CRDS" --ignore-not-found 2>/dev/null || true
 rm -f /tmp/.retake-r11-setup || true
 echo "✅ Drill 11 cleaned up."
 }

@@ -8,6 +8,12 @@
 # people invert under exam pressure.
 set -euo pipefail
 
+CURL=(curl -s -o /dev/null -w '%{http_code}\n' --max-time 5
+      -H 'Host: shop.example.com' http://localhost:30080/pay)
+
+# Step 1: the route alone. The backendRef crosses into payments, so
+# the controller marks ResolvedRefs=False (RefNotPermitted) and the
+# gateway serves 500 for /pay.
 kubectl apply -f - <<'EOF'
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
@@ -28,7 +34,16 @@ spec:
     - name: payments-api
       namespace: payments        # cross-namespace: needs the grant below
       port: 80
----
+EOF
+
+sleep 5
+echo "--- without the grant (expect 500 / RefNotPermitted) ---"
+"${CURL[@]}" || true
+kubectl get httproute checkout -n shop \
+  -o jsonpath='{range .status.parents[0].conditions[?(@.type=="ResolvedRefs")]}{.status} {.reason}{"\n"}{end}'
+
+# Step 2: the grant, in the TARGET namespace.
+kubectl apply -f - <<'EOF'
 apiVersion: gateway.networking.k8s.io/v1beta1
 kind: ReferenceGrant
 metadata:
@@ -43,6 +58,12 @@ spec:
   - group: ""
     kind: Service
 EOF
+
+sleep 5
+echo "--- with the grant (expect 200 / ResolvedRefs True) ---"
+"${CURL[@]}"
+kubectl get httproute checkout -n shop \
+  -o jsonpath='{range .status.parents[0].conditions[?(@.type=="ResolvedRefs")]}{.status} {.reason}{"\n"}{end}'
 
 kubectl get httproute -n shop
 kubectl get referencegrant -n payments

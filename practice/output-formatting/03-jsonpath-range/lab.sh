@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+command -v kubectl >/dev/null 2>&1 || { echo "❌ kubectl not found: run this on a Kubernetes playground (KillerCoda kubeadm), not plain Ubuntu."; exit 1; }
 # output-formatting/03-jsonpath-range - combined lab runner
 # Usage: bash lab.sh setup    (plant the scenario, prove it, start your timer)
 #        bash lab.sh verify   (grade your work; exit 0 = all green)

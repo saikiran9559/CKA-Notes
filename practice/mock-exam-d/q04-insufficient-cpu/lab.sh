@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+command -v kubectl >/dev/null 2>&1 || { echo "❌ kubectl not found: run this on a Kubernetes playground (KillerCoda kubeadm), not plain Ubuntu."; exit 1; }
 # mock-exam-d/q04-insufficient-cpu - combined lab runner
 # Usage: bash lab.sh setup|verify|cleanup
 

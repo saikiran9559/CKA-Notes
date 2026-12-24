@@ -55,7 +55,13 @@ cert-manager is just the one the exam likes.
 </details>
 
 <details><summary>Hint 2: the resources and the columns</summary>
-ClusterIssuer: `spec: {selfSigned: {}}`. Certificate needs
+ClusterIssuer: `spec: {selfSigned: {}}`. Why an EMPTY object: the
+Issuer spec is a union, the key you include picks the issuer type
+(same idiom as `emptyDir: {}` picking a volume type), and
+`k explain clusterissuer.spec.selfSigned` shows every subfield is
+optional (no `-required-`), so `{}` is legal. `selfSigned:` with
+nothing is YAML null = field NOT set = webhook rejects it.
+Certificate needs
 secretName, dnsNames, duration and issuerRef {name, kind:
 ClusterIssuer}; the cert-manager docs "SelfSigned" page has both
 YAMLs. Custom columns:

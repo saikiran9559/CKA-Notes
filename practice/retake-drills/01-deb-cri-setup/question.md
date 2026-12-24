@@ -18,13 +18,10 @@ This bare Ubuntu machine will become a Kubernetes controlplane
 tomorrow. Prepare EVERYTHING below today; nothing may rely on a
 cluster existing yet.
 
-1. Kernel prerequisites, persistent across reboots:
-   - modules `overlay` and `br_netfilter` loaded now AND listed in
-     `/etc/modules-load.d/k8s.conf`
-   - sysctls applied now AND persisted in `/etc/sysctl.d/k8s.conf`:
-     `net.bridge.bridge-nf-call-iptables=1`,
-     `net.bridge.bridge-nf-call-ip6tables=1`,
-     `net.ipv4.ip_forward=1`
+1. Kernel prerequisites, persistent across reboots (the Container
+   Runtimes docs page shows exactly this, nothing more):
+   - sysctl `net.ipv4.ip_forward=1` applied now AND persisted in
+     `/etc/sysctl.d/k8s.conf`
 2. Container runtime (the CRI):
    - install `containerd` from the distro packages
    - write the FULL default config to `/etc/containerd/config.toml`
@@ -49,7 +46,7 @@ cluster existing yet.
 
 ## Acceptance criteria
 
-- [ ] Modules loaded + persisted; all three sysctls active + persisted
+- [ ] `net.ipv4.ip_forward=1` active + persisted in /etc/sysctl.d/k8s.conf
 - [ ] containerd active+enabled with SystemdCgroup = true in the full default config
 - [ ] `crictl info` exits 0 via the configured endpoint
 - [ ] kubeadm/kubelet/kubectl installed at the latest stable minor, all three held
@@ -59,11 +56,19 @@ cluster existing yet.
 ## Hints
 
 <details><summary>Hint 1: the docs carry every command</summary>
-"Installing kubeadm" has the modules/sysctl block and the pkgs.k8s.io
-repo setup verbatim (keyring to /etc/apt/keyrings/, sources line with
-signed-by). "Container Runtimes" has the containerd config default +
-SystemdCgroup edit. Copy, paste, adjust the minor version in the two
-repo lines.
+"Container Runtimes" opens with the ip_forward sysctl block (tee to
+/etc/sysctl.d/k8s.conf, then sysctl --system) and later has the
+containerd config default + SystemdCgroup edit. "Installing kubeadm"
+has the pkgs.k8s.io repo setup verbatim (keyring to
+/etc/apt/keyrings/, sources line with signed-by). Copy, paste,
+adjust the minor version in the two repo lines.
+
+Background, not graded: older guides (and many blog posts) also load
+overlay + br_netfilter via /etc/modules-load.d/ and set the
+bridge-nf-call sysctls. The docs dropped that block around v1.30:
+containerd loads overlay itself, and br_netfilter only matters for
+bridge-based CNIs with iptables kube-proxy. The exam can only ask
+what its allowed docs show, so drill what the docs show today.
 </details>
 
 <details><summary>Hint 2: the .deb twist</summary>

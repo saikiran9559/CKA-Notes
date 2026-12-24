@@ -11,19 +11,16 @@
 set -euo pipefail
 
 ############ 1. kernel prerequisites ############
-cat > /etc/modules-load.d/k8s.conf <<'EOF'
-overlay
-br_netfilter
-EOF
-modprobe overlay
-modprobe br_netfilter
-
+# Current docs (Container Runtimes page) require ONLY ip_forward.
+# The overlay/br_netfilter + bridge-nf-call block you see in older
+# guides was dropped from the docs around v1.30: containerd loads
+# overlay itself; br_netfilter only matters for bridge-based CNIs
+# with iptables kube-proxy. The exam grades what its docs show.
 cat > /etc/sysctl.d/k8s.conf <<'EOF'
-net.bridge.bridge-nf-call-iptables  = 1
-net.bridge.bridge-nf-call-ip6tables = 1
-net.ipv4.ip_forward                 = 1
+net.ipv4.ip_forward = 1
 EOF
 sysctl --system >/dev/null
+sysctl net.ipv4.ip_forward     # confirm: = 1
 
 ############ 2. containerd (the CRI) ############
 apt-get update -qq

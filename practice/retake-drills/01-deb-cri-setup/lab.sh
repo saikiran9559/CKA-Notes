@@ -29,18 +29,13 @@ check(){ [ "$2" = "$3" ] && ok "$1" || bad "$1 (got: '${2:-<none>}', want: '$3')
 
 echo "=== Verifying Drill 1 ==="
 
-# 1. kernel prereqs
-for M in overlay br_netfilter; do
-  lsmod | grep -qw "$M" && ok "module $M loaded" || bad "module $M not loaded"
-  grep -qw "$M" /etc/modules-load.d/k8s.conf 2>/dev/null \
-    && ok "module $M persisted in modules-load.d" \
-    || bad "module $M missing from /etc/modules-load.d/k8s.conf"
-done
-for S in net.bridge.bridge-nf-call-iptables net.bridge.bridge-nf-call-ip6tables net.ipv4.ip_forward; do
-  check "sysctl $S=1 live" "$(sysctl -n $S 2>/dev/null)" "1"
-  grep -q "$S" /etc/sysctl.d/k8s.conf 2>/dev/null \
-    && ok "sysctl $S persisted" || bad "sysctl $S missing from /etc/sysctl.d/k8s.conf"
-done
+# 1. kernel prereqs: only what the current docs require (the old
+# overlay/br_netfilter block left the docs around v1.30; extra lines
+# are harmless but not graded)
+check "sysctl net.ipv4.ip_forward=1 live" "$(sysctl -n net.ipv4.ip_forward 2>/dev/null)" "1"
+grep -q 'net.ipv4.ip_forward' /etc/sysctl.d/k8s.conf 2>/dev/null \
+  && ok "sysctl net.ipv4.ip_forward persisted" \
+  || bad "net.ipv4.ip_forward missing from /etc/sysctl.d/k8s.conf"
 
 # 2. containerd
 check "containerd active" "$(systemctl is-active containerd 2>/dev/null)" "active"

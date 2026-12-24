@@ -8,7 +8,8 @@ topic's notes once they exist.
 - [ ] Pod-to-pod connectivity basics
 - [ ] Services: ClusterIP, NodePort, LoadBalancer; endpoints:
   [02-service-types-and-ports.md](02-service-types-and-ports.md)
-- [ ] Gateway API: GatewayClass, Gateway, HTTPRoute
+- [x] Gateway API: GatewayClass, Gateway, HTTPRoute, ReferenceGrant,
+  listeners, TLS: [04-gateway-api.md](04-gateway-api.md)
 - [ ] Ingress controllers and Ingress resources
 - [ ] CoreDNS: config, resolution, debugging; service DNS names:
   [01-service-dns.md](01-service-dns.md)

@@ -2,6 +2,7 @@
 
 **Domain:** Troubleshooting | **Difficulty:** Medium | **Time:** ~10 min
 **Quick Reference:** [Assign Memory Resources to Containers](https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/) | [Debug Running Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/)
+**Playground:** tile "Kubernetes" (single-node from "Kubernetes Playgrounds" also ok)
 
 ## Setup
 

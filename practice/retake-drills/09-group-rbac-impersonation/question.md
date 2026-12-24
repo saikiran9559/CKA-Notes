@@ -2,6 +2,7 @@
 
 **Domain:** Cluster Architecture | **Difficulty:** Medium | **Time:** ~10 min
 **Quick Reference:** [Using RBAC Authorization (user-facing roles)](https://kubernetes.io/docs/reference/access-authn-authz/rbac/#user-facing-roles) | [User impersonation](https://kubernetes.io/docs/reference/access-authn-authz/authentication/#user-impersonation)
+**Playground:** tile "Kubernetes" (single-node from "Kubernetes Playgrounds" also ok)
 
 ## Setup
 

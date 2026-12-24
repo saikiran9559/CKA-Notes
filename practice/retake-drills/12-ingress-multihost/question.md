@@ -2,6 +2,7 @@
 
 **Domain:** Services & Networking | **Difficulty:** Medium | **Time:** ~10 min
 **Quick Reference:** [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) | [Ingress path types](https://kubernetes.io/docs/concepts/services-networking/ingress/#path-types)
+**Playground:** tile "Kubernetes" (single-node from "Kubernetes Playgrounds" also ok)
 
 ## Setup
 

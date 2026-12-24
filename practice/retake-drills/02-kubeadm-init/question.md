@@ -2,7 +2,7 @@
 
 **Domain:** Cluster Architecture, Installation & Configuration | **Difficulty:** Hard | **Time:** ~15 min
 **Quick Reference:** [Creating a cluster with kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/) | [Installing Addons (CNI)](https://kubernetes.io/docs/concepts/cluster-administration/addons/)
-**Playground:** same Ubuntu VM as Drill 1 (Drill 1 must be completed first)
+**Playground:** same "Ubuntu 24.04" VM as Drill 1 (Drill 1 must be completed first)
 
 ## Setup
 

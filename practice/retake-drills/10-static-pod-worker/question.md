@@ -2,7 +2,7 @@
 
 **Domain:** Cluster Architecture | **Difficulty:** Medium | **Time:** ~10 min
 **Quick Reference:** [Create Static Pods](https://kubernetes.io/docs/tasks/configure-pod-container/static-pod/) | [Set Kubelet Parameters Via A Configuration File](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/)
-**Playground:** kubeadm 2-node REQUIRED
+**Playground:** tile "Kubernetes" (2-node kubeadm) REQUIRED
 
 ## Setup
 

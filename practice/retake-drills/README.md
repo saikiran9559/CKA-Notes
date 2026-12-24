@@ -9,27 +9,38 @@ Ingress-to-Gateway TLS conversion that went wrong in the attempt.
 
 ## Environments: READ THIS FIRST
 
-| Drill | Playground | Topic |
-|---|---|---|
-| 01 deb-cri-setup | **Ubuntu** (plain VM) | .deb install + containerd/CRI config |
-| 02 kubeadm-init | **Ubuntu**, after 01 | kubeadm init bootstrap |
-| 03 rejoin-worker | kubeadm **2-node** | token + kubeadm join |
-| 04 cert-manager-resources | kubeadm | operator CRD inventory + Certificate |
-| 05 etcd-root-cause | kubeadm | chained failure: etcd kills the apiserver |
-| 06 oomkilled | kubeadm | exit 137, lastState, right-size memory |
-| 07 container-config-error | kubeadm | missing ConfigMap reference |
-| 08 helm-template-values | kubeadm | helm template + values (Argo CD shape) |
-| 09 group-rbac-impersonation | kubeadm | Group subjects + auth can-i --as-group |
-| 10 static-pod-worker | kubeadm **2-node** | staticPodPath on node01, mirror pods |
-| 11 referencegrant-cross-ns | kubeadm | HTTPRoute backend in another namespace |
-| 12 ingress-multihost | kubeadm | hosts, pathTypes, defaultBackend |
-| 13 kube-proxy-down | kubeadm **2-node** | Services dead, Pods fine; ds rollback |
-| 14 ingress-to-gateway-tls | kubeadm | convert Ingress WITH TLS to Gateway+Route |
+Playground names below are the exact TILE NAMES on
+killercoda.com/playgrounds:
 
-Drills 01+02 are ONE session on the plain Ubuntu playground
-(killercoda.com/playgrounds -> Ubuntu): do 01, verify, then 02 on
-the same machine; 02's setup resets the cluster so the pair is
-repeatable. Everything else runs on the usual kubeadm playground.
+- **Ubuntu 24.04**: plain VM, NO Kubernetes. Only for drills 01+02.
+  If a drill errors with "kubectl not found", you are on this tile
+  by mistake.
+- **Kubernetes**: two-node kubeadm cluster (controlplane + node01).
+  Works for ALL drills from 03 on; required where marked 2-node.
+- **Kubernetes Playgrounds -> single node**: enough for the drills
+  NOT marked 2-node, if the Kubernetes tile is busy.
+
+| Drill | Playground tile | Topic |
+|---|---|---|
+| 01 deb-cri-setup | **Ubuntu 24.04** | .deb install + containerd/CRI config |
+| 02 kubeadm-init | **Ubuntu 24.04**, same VM after 01 | kubeadm init bootstrap |
+| 03 rejoin-worker | **Kubernetes** (2-node REQUIRED) | token + kubeadm join |
+| 04 cert-manager-resources | Kubernetes (1-node ok) | operator CRD inventory + Certificate |
+| 05 etcd-root-cause | Kubernetes (1-node ok) | chained failure: etcd kills the apiserver |
+| 06 oomkilled | Kubernetes (1-node ok) | exit 137, lastState, right-size memory |
+| 07 container-config-error | Kubernetes (1-node ok) | missing ConfigMap reference |
+| 08 helm-template-values | Kubernetes (1-node ok) | helm template + values (Argo CD shape) |
+| 09 group-rbac-impersonation | Kubernetes (1-node ok) | Group subjects + auth can-i --as-group |
+| 10 static-pod-worker | **Kubernetes** (2-node REQUIRED) | staticPodPath on node01, mirror pods |
+| 11 referencegrant-cross-ns | Kubernetes (1-node ok) | HTTPRoute backend in another namespace |
+| 12 ingress-multihost | Kubernetes (1-node ok) | hosts, pathTypes, defaultBackend |
+| 13 kube-proxy-down | **Kubernetes** (2-node REQUIRED) | Services dead, Pods fine; ds rollback |
+| 14 ingress-to-gateway-tls | Kubernetes (1-node ok) | convert Ingress WITH TLS to Gateway+Route |
+
+Drills 01+02 are ONE session on the Ubuntu 24.04 tile: do 01,
+verify, then 02 on the same machine; 02's setup resets the cluster
+so the pair is repeatable. Drills 04, 08, 11, 14 pull CRDs/images
+from the internet; all KillerCoda tiles have egress.
 
 ## Workflow per drill
 

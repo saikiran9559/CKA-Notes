@@ -2,7 +2,7 @@
 
 **Domain:** Services & Networking | **Difficulty:** Hard | **Time:** ~15 min
 **Quick Reference:** [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/) | [Cross-Namespace routing](https://gateway-api.sigs.k8s.io/guides/multiple-ns/)
-**Playground:** kubeadm (1 or 2 node), internet for the CRDs and controller images
+**Playground:** tile "Kubernetes" (single-node from "Kubernetes Playgrounds" also ok), internet for the CRDs and controller images
 
 ## Setup
 

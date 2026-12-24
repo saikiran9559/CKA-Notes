@@ -2,7 +2,7 @@
 
 **Domain:** Services & Networking / Troubleshooting | **Difficulty:** Hard | **Time:** ~14 min
 **Quick Reference:** [Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/) | [Virtual IPs and Service Proxies](https://kubernetes.io/docs/reference/networking/virtual-ips/) | [Perform a Rollback on a DaemonSet](https://kubernetes.io/docs/tasks/manage-daemon/rollback-daemon-set/)
-**Playground:** kubeadm 2-node, kube-proxy based (setup checks)
+**Playground:** tile "Kubernetes" (2-node kubeadm) REQUIRED, kube-proxy based (setup checks)
 
 ## Setup
 

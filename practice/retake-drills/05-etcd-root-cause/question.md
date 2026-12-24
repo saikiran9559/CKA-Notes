@@ -2,6 +2,7 @@
 
 **Domain:** Troubleshooting | **Difficulty:** Hard | **Time:** ~15 min
 **Quick Reference:** [Operating etcd clusters for Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/) | [Troubleshooting Clusters](https://kubernetes.io/docs/tasks/debug/debug-cluster/) | [Debugging Kubernetes Nodes With crictl](https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/)
+**Playground:** tile "Kubernetes" (single-node from "Kubernetes Playgrounds" also ok)
 
 ## Setup
 

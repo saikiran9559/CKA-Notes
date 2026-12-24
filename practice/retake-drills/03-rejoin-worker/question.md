@@ -2,7 +2,7 @@
 
 **Domain:** Cluster Architecture, Installation & Configuration | **Difficulty:** Medium | **Time:** ~12 min
 **Quick Reference:** [kubeadm join](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-join/) | [kubeadm token](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-token/)
-**Playground:** KillerCoda kubeadm 2-node REQUIRED
+**Playground:** tile "Kubernetes" (2-node kubeadm) REQUIRED
 
 ## Setup
 

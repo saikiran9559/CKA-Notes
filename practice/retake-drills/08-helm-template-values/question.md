@@ -2,7 +2,7 @@
 
 **Domain:** Cluster Architecture | **Difficulty:** Medium | **Time:** ~14 min
 **Quick Reference:** [Using Helm](https://helm.sh/docs/intro/using_helm/) | [helm template](https://helm.sh/docs/helm/helm_template/) | [helm show values](https://helm.sh/docs/helm/helm_show_values/)
-**Playground:** kubeadm (1 or 2 node), internet required
+**Playground:** tile "Kubernetes" (single-node from "Kubernetes Playgrounds" also ok), internet required
 
 ## Setup
 

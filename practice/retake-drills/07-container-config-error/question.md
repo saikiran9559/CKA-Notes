@@ -2,6 +2,7 @@
 
 **Domain:** Troubleshooting | **Difficulty:** Easy | **Time:** ~8 min
 **Quick Reference:** [Configure a Pod to Use a ConfigMap](https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/) | [Debug Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/)
+**Playground:** tile "Kubernetes" (single-node from "Kubernetes Playgrounds" also ok)
 
 ## Setup
 

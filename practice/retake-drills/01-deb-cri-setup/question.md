@@ -2,7 +2,7 @@
 
 **Domain:** Cluster Architecture, Installation & Configuration | **Difficulty:** Hard | **Time:** ~20 min
 **Quick Reference:** [Installing kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/) | [Container Runtimes](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)
-**Playground:** KillerCoda "Ubuntu" (plain VM, NO Kubernetes preinstalled)
+**Playground:** tile "Ubuntu 24.04" (plain VM, NO Kubernetes preinstalled)
 
 ## Setup
 

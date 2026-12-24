@@ -2,7 +2,7 @@
 
 **Domain:** Cluster Architecture (CRDs/operators) | **Difficulty:** Medium | **Time:** ~15 min
 **Quick Reference:** [cert-manager docs](https://cert-manager.io/docs/) | [kubectl explain / Custom Resources](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/) | [kubectl Quick Reference](https://kubernetes.io/docs/reference/kubectl/quick-reference/)
-**Playground:** kubeadm (1 or 2 node), internet required
+**Playground:** tile "Kubernetes" (single-node from "Kubernetes Playgrounds" also ok), internet required
 
 ## Setup
 

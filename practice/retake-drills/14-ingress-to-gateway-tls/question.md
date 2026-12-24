@@ -2,7 +2,7 @@
 
 **Domain:** Services & Networking | **Difficulty:** Hard | **Time:** ~15 min
 **Quick Reference:** [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/) | [TLS Configuration Guide](https://gateway-api.sigs.k8s.io/guides/tls/) | [HTTP Routing Guide](https://gateway-api.sigs.k8s.io/guides/http-routing/)
-**Playground:** kubeadm (1 or 2 node), internet for the CRDs
+**Playground:** tile "Kubernetes" (single-node from "Kubernetes Playgrounds" also ok), internet for the CRDs
 
 ## Setup
 

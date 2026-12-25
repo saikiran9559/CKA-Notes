@@ -134,6 +134,45 @@ More logs flags that answer whole questions: `--tail=<n>`,
 `-l <key>=<value>` (logs across a workload's pods),
 `--all-containers` (multi-container pod without naming each).
 
+## Is this connection allowed? (NetworkPolicy testing)
+
+Test from a pod that has the identity the policy talks about: the
+right LABELS and the right NAMESPACE. Testing from a random pod
+proves nothing.
+
+```sh
+# target IP (test pod IP first; it skips DNS and Service variables)
+k get po <target> -n <ns> -o wide
+
+# from an existing pod
+k exec -n <src-ns> <src-pod> -- wget -qO- -T 3 http://<ip>:<port>
+
+# no suitable pod? create a throwaway WITH the labels that matter
+k run test --rm -it -n <src-ns> --image=busybox:1.36 \
+  --labels=role=client -- wget -qO- -T 3 http://<ip>:<port>
+
+# non-HTTP ports: nc instead of wget
+k exec -n <src-ns> <src-pod> -- nc -zv -w 3 <ip> <port>
+```
+
+Reading the result is the whole skill:
+
+| Result | Meaning |
+|---|---|
+| response / connected | allowed |
+| TIMEOUT after 3s | blocked: netpol (or wrong IP) drops packets |
+| connection REFUSED | reached the pod, nothing listens: netpol is NOT the problem |
+
+Then test the matrix, not one case: one source that SHOULD pass and
+one that SHOULD be blocked. A policy that passes both is proven; a
+policy that only passes the allow case may just be allowing everyone.
+
+If testing via the Service name instead of pod IP, use the FULL FQDN
+(`svc.ns.svc.cluster.local`); busybox nslookup/wget do not walk
+search domains, and a default-deny policy also blocks DNS unless
+egress to kube-dns (UDP/TCP 53) is allowed, so name resolution can
+fail for a reason that has nothing to do with your ingress rule.
+
 ## Node NotReady: the ssh drill
 
 `k describe no <node-name>` first, read Conditions. `Ready: Unknown`

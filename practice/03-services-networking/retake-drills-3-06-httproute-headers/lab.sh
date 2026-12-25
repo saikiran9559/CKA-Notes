@@ -105,9 +105,27 @@ echo "=== Verifying Drill 3-6 ==="
 
 kubectl get httproute shop -n web >/dev/null 2>&1 \
   && ok "HTTPRoute shop exists in web" || bad "HTTPRoute shop missing in web"
-kubectl get httproute shop -n web -o yaml 2>/dev/null | grep -q 'weight' \
-  && bad "route uses weights; the header must decide" \
-  || ok "no weights in the route"
+# NOTE: the API server defaults weight:1 onto every backendRef, so
+# grepping for "weight" always matches; detect real traffic SPLITS
+# instead (a rule with a second backendRef)
+MULTI=$(kubectl get httproute shop -n web \
+  -o jsonpath='{range .spec.rules[*]}{.backendRefs[1].name}{end}' 2>/dev/null)
+[ -z "$MULTI" ] \
+  && ok "no weighted multi-backend split; the header decides" \
+  || bad "a rule has multiple backendRefs (split); the header must decide"
+
+# the gateway stack must be alive before judging the route
+if ! curl -s -o /dev/null --max-time 5 "http://localhost:${GW_NODEPORT}/" 2>/dev/null; then
+  bad "nothing answers on NodePort ${GW_NODEPORT}: the NGF stack is gone (another drill's cleanup removes it); rerun bash lab.sh setup"
+fi
+ACC=""
+for _ in $(seq 1 10); do
+  ACC=$(kubectl get httproute shop -n web \
+    -o jsonpath='{.status.parents[0].conditions[?(@.type=="Accepted")].status}' 2>/dev/null)
+  [ "$ACC" = "True" ] && break
+  sleep 2
+done
+check "route Accepted=True by the gateway" "$ACC" "True"
 
 BODY=""
 for _ in $(seq 1 10); do
